@@ -38,13 +38,14 @@ supabase/migrations/   Esquema de la base de datos con seguridad por filas (RLS)
 
 GitHub Pages solo sirve archivos estáticos, así que ahí la web funciona en modo demostración: sin inicio de sesión, sin votos guardados y sin las cabeceras de seguridad de `next.config.ts`. Para la versión completa, usa Vercel (más abajo).
 
-1. Fusiona el pull request en `main`.
-2. En GitHub, abre el repositorio → **Settings → Pages**.
-3. En **Build and deployment → Source**, elige **GitHub Actions**.
-4. Ve a **Actions → Publicar en GitHub Pages → Run workflow** (o sube cualquier cambio a `main`).
-5. La web queda en `https://albrtoflrs.github.io/streamstar/`.
+1. En GitHub, abre el repositorio → **Settings → Pages**.
+2. En **Build and deployment → Source**, elige **Deploy from a branch**.
+3. En **Branch**, elige `gh-pages` y la carpeta `/ (root)`, y pulsa **Save**.
+4. En uno o dos minutos la web queda en `https://albrtoflrs.github.io/streamstar/`.
 
-El flujo `.github/workflows/pages.yml` ejecuta `scripts/build-pages.sh`, que exporta la web a `out/` con el prefijo `/streamstar`.
+Cada cambio que llega a `main` se vuelve a publicar solo.
+
+El flujo `.github/workflows/pages.yml` ejecuta `scripts/build-pages.sh`, que exporta la web a `out/` con el prefijo `/streamstar` y la sube a la rama `gh-pages`.
 
 ## Publicar en Vercel (desde el móvil)
 
