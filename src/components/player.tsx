@@ -35,7 +35,7 @@ function watchUrl(platform: Platform, embedId: string, live: boolean): string {
   }
 }
 
-export function Player({ platform, embedId, live, title }: { platform: Platform; embedId?: string; live: boolean; title: string }) {
+export function Player({ platform, embedId, live, title, sourceUrl }: { platform: Platform; embedId?: string; live: boolean; title: string; sourceUrl?: string }) {
   const [src, setSrc] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
   const consent = useConsent();
@@ -57,6 +57,20 @@ export function Player({ platform, embedId, live, title }: { platform: Platform;
   }
 
   const box = { borderRadius: "var(--radius-lg)", alignContent: "center", justifyItems: "center", gap: "var(--space-3)" } as const;
+
+  if (!embedId && sourceUrl) {
+    return (
+      <div className="ss-thumb" style={box}>
+        <a className="ss-btn ss-btn--primary" href={sourceUrl} target="_blank" rel="noopener noreferrer">
+          <PlayIcon />
+          Ver en {name}
+        </a>
+        <span className="ss-muted" style={{ fontSize: 13, textAlign: "center", paddingInline: 16 }}>
+          {name} no permite reproducir este video dentro de otras webs.
+        </span>
+      </div>
+    );
+  }
 
   if (!embedId) {
     return (

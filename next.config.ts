@@ -29,7 +29,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: https://static-cdn.jtvnw.net https://i.ytimg.com https://lh3.googleusercontent.com https://files.kick.com${supabaseOrigin ? ` ${supabaseOrigin}` : ""}`,
   "font-src 'self'",
-  `connect-src 'self'${supabaseOrigin ? ` ${supabaseOrigin} ${supabaseWs}` : ""}`,
+  `connect-src 'self' https://www.youtube.com${supabaseOrigin ? ` ${supabaseOrigin} ${supabaseWs}` : ""}`,
   "frame-src https://player.twitch.tv https://www.youtube-nocookie.com https://player.kick.com",
   "object-src 'none'",
   "base-uri 'self'",
