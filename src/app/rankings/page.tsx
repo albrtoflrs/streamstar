@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CreatorCard, PosterCard } from "@/components/cards";
+import { EmptyState } from "@/components/ui";
 import { getTopCreators, getTopStreams, MIN_VOTES } from "@/lib/catalog";
 
 export const metadata: Metadata = {
@@ -19,23 +20,31 @@ export default async function RankingsPage() {
         <h2 id="top-streams" className="ss-section__title" style={{ marginTop: "var(--space-4)" }}>
           Top streams
         </h2>
-        <div className="ss-row">
-          {streams.map((s, i) => (
-            <PosterCard key={s.id} stream={s} rank={i + 1} />
-          ))}
-        </div>
+        {streams.length ? (
+          <div className="ss-row">
+            {streams.map((s, i) => (
+              <PosterCard key={s.id} stream={s} rank={i + 1} />
+            ))}
+          </div>
+        ) : (
+          <EmptyState scene="buscando" title="Aún no hay ranking" text={`Un stream entra cuando suma ${MIN_VOTES} calificaciones. Califica los que hayas visto.`} />
+        )}
       </section>
       <section className="ss-section" aria-labelledby="top-creadores">
         <h2 id="top-creadores" className="ss-section__title">
           Top creadores
         </h2>
-        <ol style={{ listStyle: "none", margin: 0, padding: 0 }} className="ss-grid">
-          {creators.map((c) => (
-            <li key={c.slug}>
-              <CreatorCard creator={c} rating={c.rating} />
-            </li>
-          ))}
-        </ol>
+        {creators.length ? (
+          <ol style={{ listStyle: "none", margin: 0, padding: 0 }} className="ss-grid">
+            {creators.map((c) => (
+              <li key={c.slug}>
+                <CreatorCard creator={c} rating={c.rating} />
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <EmptyState scene="buscando" title="Aún no hay creadores en el ranking" text="Aparecerán cuando sus streams tengan calificaciones suficientes." />
+        )}
       </section>
     </div>
   );

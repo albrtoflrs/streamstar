@@ -5,7 +5,7 @@ const isDev = process.env.NODE_ENV === "development";
 /**
  * Modo GitHub Pages: exporta la web como archivos estáticos en /out.
  * Lo activa el flujo .github/workflows/pages.yml con GITHUB_PAGES=true.
- * En Pages no hay servidor: sin login, sin proxy y sin cabeceras propias.
+ * En Pages no hay servidor ni cabeceras propias; el login y los votos van del navegador a Supabase.
  */
 const isPages = process.env.GITHUB_PAGES === "true";
 const basePath = isPages ? process.env.PAGES_BASE_PATH ?? "/streamstar" : "";
@@ -57,9 +57,10 @@ const turbopack: NextConfig["turbopack"] = {
   },
 };
 
+// Las páginas se generan estáticas al compilar, igual que en GitHub Pages; lo que cambia
+// a menudo (notas al día, termómetro, reseñas, sesión) lo carga el navegador desde Supabase.
 const serverConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  trailingSlash: true,
   poweredByHeader: false,
   turbopack,
   async headers() {
@@ -67,7 +68,6 @@ const serverConfig: NextConfig = {
   },
 };
 
-// Cache Components y Partial Prefetching aún no funcionan con la exportación estática.
 const pagesConfig: NextConfig = {
   output: "export",
   basePath,

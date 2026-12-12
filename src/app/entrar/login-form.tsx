@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { Provider } from "@supabase/supabase-js";
-import { createClient } from "@/lib/supabase/client";
+import { getBrowserClient, useSessionUser } from "@/lib/supabase/client";
 import { MailIcon } from "@/components/icons";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; email: string } | { kind: "error"; message: string };
@@ -14,10 +15,20 @@ const providers: Array<{ id: Provider; label: string; dot: string }> = [
 
 export function LoginForm({ enabled }: { enabled: boolean }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const callback = () => `${window.location.origin}/auth/callback`;
+  const router = useRouter();
+  const user = useSessionUser();
+
+  // Al volver del login (?code=...) el cliente guarda la sesión solo; entonces vamos al inicio.
+  useEffect(() => {
+    if (user) router.replace("/");
+  }, [user, router]);
+
+  // Vuelta a esta misma página: funciona igual en Vercel y en GitHub Pages (con su prefijo).
+  const callback = () => `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/entrar/`;
 
   async function signInWith(provider: Provider) {
-    const supabase = createClient();
+    const supabase = getBrowserClient();
+    if (!supabase) return;
     const { error } = await supabase.auth.signInWithOAuth({ provider, options: { redirectTo: callback() } });
     if (error) setStatus({ kind: "error", message: "No se pudo abrir el inicio de sesión. Inténtalo de nuevo." });
   }
@@ -29,7 +40,8 @@ export function LoginForm({ enabled }: { enabled: boolean }) {
       return;
     }
     setStatus({ kind: "sending" });
-    const supabase = createClient();
+    const supabase = getBrowserClient();
+    if (!supabase) return;
     const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: callback() } });
     setStatus(error ? { kind: "error", message: "No se pudo enviar el enlace. Inténtalo en unos minutos." } : { kind: "sent", email });
   }

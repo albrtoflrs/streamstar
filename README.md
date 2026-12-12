@@ -23,12 +23,10 @@ src/
     rankings/            Top streams y top creadores
     creador/[slug]/      Perfil de creador
     stream/[id]/         Página de stream: reproductor, nota, termómetro, reseñas
-    entrar/              Inicio de sesión (Google/YouTube, Twitch, email)
-    auth/                Vuelta del login y cierre de sesión
+    entrar/              Inicio de sesión (Google/YouTube, Twitch, email) y vuelta del login
   components/          Tarjetas, estrellas, nota, termómetro, reproductor, estados vacíos
-  lib/catalog.ts       Datos de demostración (se cambiará por consultas a Supabase)
-  lib/supabase/        Clientes de Supabase para servidor y navegador
-  proxy.ts             Renueva la sesión en cada petición
+  lib/catalog.ts       Catálogo: Supabase al compilar, o datos de demostración sin variables
+  lib/supabase/        Lectura del catálogo y cliente del navegador (sesión, notas, reseñas)
   styles/              Componentes del sistema de diseño
 public/brand/          Logos de StreamStar
 supabase/migrations/   Esquema de la base de datos con seguridad por filas (RLS)
@@ -36,7 +34,9 @@ supabase/migrations/   Esquema de la base de datos con seguridad por filas (RLS)
 
 ## Publicar en GitHub Pages (versión de demostración)
 
-GitHub Pages solo sirve archivos estáticos, así que ahí la web funciona en modo demostración: sin inicio de sesión, sin votos guardados y sin las cabeceras de seguridad de `next.config.ts`. Para la versión completa, usa Vercel (más abajo).
+GitHub Pages solo sirve archivos estáticos. La web funciona igual porque el catálogo se lee de Supabase al compilar y el login, las notas, el termómetro y las reseñas van del navegador a Supabase. Lo que no hay en Pages son las cabeceras de seguridad de `next.config.ts`.
+
+El catálogo y los rankings se recompilan al fusionar en `main` y cada 6 horas.
 
 1. En GitHub, abre el repositorio → **Settings → Pages**.
 2. En **Build and deployment → Source**, elige **Deploy from a branch**.
@@ -57,12 +57,12 @@ El flujo `.github/workflows/pages.yml` ejecuta `scripts/build-pages.sh`, que exp
 ## Conectar Supabase
 
 1. Crea un proyecto en [supabase.com](https://supabase.com/dashboard).
-2. En **SQL Editor**, pega el contenido de `supabase/migrations/0001_init.sql` y ejecútalo.
+2. En **SQL Editor**, ejecuta en orden los archivos de `supabase/migrations/` y, si quieres datos de prueba, `supabase/seed.sql`.
 3. En **Project Settings → API**, copia la URL y la clave publicable.
 4. En Vercel, **Settings → Environment Variables**, crea las dos variables de `.env.example` y vuelve a desplegar.
 5. En Supabase, **Authentication → URL Configuration**:
    - Site URL: la dirección de tu web en Vercel.
-   - Redirect URLs: `https://TU-DOMINIO/auth/callback`.
+   - Redirect URLs: `https://TU-DOMINIO/entrar/` (en GitHub Pages: `https://albrtoflrs.github.io/streamstar/entrar/`).
 6. En **Authentication → Providers**, activa:
    - **Email** (enlace mágico).
    - **Google**: credenciales OAuth de Google Cloud. Sirve también para cuentas de YouTube.
@@ -84,14 +84,15 @@ npm run lint
 - Cabeceras en `next.config.ts`: CSP, HSTS (sin `preload`), `nosniff`, `Referrer-Policy`, `Permissions-Policy` y bloqueo de iframes ajenos (`frame-ancestors 'none'`).
 - La CSP solo permite insertar los reproductores oficiales de Twitch, YouTube (sin cookies) y Kick.
 - `script-src` incluye `'unsafe-inline'`: Next.js mete en las páginas estáticas scripts pequeños con los datos de cada página. Quitarlo exige nonces y renderizar cada página en el servidor. Se revisará antes del lanzamiento.
+- Las páginas se generan estáticas en las dos formas de publicar; no hay sesión en el servidor.
 - El reproductor no carga nada de la plataforma hasta que el usuario pulsa Reproducir.
 - Todas las tablas tienen Row Level Security. El catálogo es de lectura pública; cada usuario solo escribe sus notas, reseñas, votos y seguimientos. La base de datos impone las reglas clave: nota oficial solo al terminar el stream y un voto del termómetro cada 5 minutos.
 - La clave secreta de Supabase nunca va al navegador.
 
 ## Pendiente
 
-- Cambiar los datos de demostración por consultas a Supabase.
 - Importar canales, directos, VODs y clips desde las APIs de Twitch, YouTube y Kick.
-- Guardar votos, reseñas y comentarios; termómetro en tiempo real.
+- Comentarios, me gusta en reseñas, momentos creados por usuarios y seguir creadores.
+- Termómetro en tiempo real (ahora se actualiza cada minuto) y agregados por minuto en la base de datos.
 - Textos legales (privacidad, cookies, términos) y banner de consentimiento, revisados por un abogado.
 - Dominio definitivo.

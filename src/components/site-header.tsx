@@ -1,9 +1,6 @@
 import { asset } from "@/lib/asset";
 import Link from "next/link";
-import { Suspense } from "react";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { getCurrentUser } from "@/lib/supabase/server";
-import { Avatar } from "./ui";
+import { UserMenu } from "./user-menu";
 
 function Logo() {
   return (
@@ -22,33 +19,6 @@ const nav = [
   { href: "/en-directo", label: "En directo" },
   { href: "/rankings", label: "Rankings" },
 ];
-
-function SignInLink() {
-  return (
-    <Link href="/entrar" className="ss-btn ss-btn--primary ss-btn--sm">
-      Entrar
-    </Link>
-  );
-}
-
-/** Lee la sesión: va dentro de <Suspense> para no frenar el resto de la página. */
-async function UserMenu() {
-  const user = await getCurrentUser();
-  if (!user) return <SignInLink />;
-  const initials = user.name.slice(0, 2).toUpperCase();
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
-      <span title={user.name}>
-        <Avatar initials={initials} size={36} ring="brand" />
-      </span>
-      <form action="/auth/salir" method="post">
-        <button type="submit" className="ss-btn ss-btn--ghost ss-btn--sm">
-          Salir
-        </button>
-      </form>
-    </div>
-  );
-}
 
 export function SiteHeader() {
   return (
@@ -72,13 +42,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div style={{ marginLeft: "auto" }}>
-          {isSupabaseConfigured ? (
-            <Suspense fallback={<SignInLink />}>
-              <UserMenu />
-            </Suspense>
-          ) : (
-            <SignInLink />
-          )}
+          <UserMenu />
         </div>
       </div>
     </header>

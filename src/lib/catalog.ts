@@ -1,19 +1,18 @@
 /**
  * Catálogo de StreamStar.
  *
- * Por ahora sirve datos de demostración con creadores ficticios, para ver la web
- * funcionando sin base de datos. Las funciones ya son asíncronas, así que el
- * siguiente paso (leer de las tablas de Supabase en supabase/migrations) no
- * cambia a quien las llama.
+ * Con Supabase configurado, lee creadores, canales, streams, momentos y notas
+ * de la base de datos al compilar (las páginas se generan estáticas).
+ * Sin variables de Supabase usa datos de demostración, para poder desarrollar
+ * sin conexión. Lo que cambia a menudo (notas al día, termómetro, reseñas) lo
+ * cargan los componentes del navegador.
  */
+import { loadCatalogFromSupabase } from "./supabase/catalog";
+import { isSupabaseConfigured } from "./supabase/env";
 
-export type Platform = "twitch" | "youtube" | "kick";
+import type { Platform } from "./platforms";
 
-export const platformLabel: Record<Platform, string> = {
-  twitch: "Twitch",
-  youtube: "YouTube",
-  kick: "Kick",
-};
+export { platformLabel, type Platform } from "./platforms";
 
 export type Channel = {
   platform: Platform;
@@ -32,6 +31,7 @@ export type Creator = {
 
 export type Moment = {
   id: string;
+  uuid?: string;
   title: string;
   /** Segundos desde el inicio del stream. */
   start: number;
@@ -40,8 +40,13 @@ export type Moment = {
 };
 
 export type Stream = {
+  /** Identificador de la URL (slug). */
   id: string;
+  /** UUID en la base de datos; vacío en la demostración. */
+  uuid?: string;
   creatorSlug: string;
+  creatorName: string;
+  creatorInitials: string;
   title: string;
   platform: Platform;
   category: string;
@@ -74,10 +79,10 @@ export type Review = {
   createdAt: string;
 };
 
-/** Mínimo de votos para mostrar una nota pública y entrar en rankings. */
-export const MIN_VOTES = 5;
+export { MIN_VOTES } from "./rules";
+import { MIN_VOTES } from "./rules";
 
-const creators: Creator[] = [
+const demoCreators: Creator[] = [
   {
     slug: "lunaplays",
     name: "LunaPlays",
@@ -140,7 +145,7 @@ const creators: Creator[] = [
   },
 ];
 
-const streams: Stream[] = [
+const demoStreamRows: Array<Omit<Stream, "creatorName" | "creatorInitials">> = [
   {
     id: "luna-noche-de-terror",
     creatorSlug: "lunaplays",
@@ -254,7 +259,7 @@ const streams: Stream[] = [
   },
 ];
 
-const reviews: Review[] = [
+const demoReviews: Review[] = [
   {
     id: "r1",
     streamId: "luna-noche-de-terror",
@@ -301,51 +306,84 @@ const reviews: Review[] = [
   },
 ];
 
+const demoStreams: Stream[] = demoStreamRows.map((s) => {
+  const c = demoCreators.find((x) => x.slug === s.creatorSlug);
+  return { ...s, creatorName: c?.name ?? "", creatorInitials: c?.initials ?? "SS" };
+});
+
+export type Catalog = { creators: Creator[]; streams: Stream[] };
+
+let catalogPromise: Promise<Catalog> | undefined;
+
+/** Carga el catálogo una vez por compilación. */
+function catalog(): Promise<Catalog> {
+  catalogPromise ??= isSupabaseConfigured
+    ? loadCatalogFromSupabase()
+    : Promise.resolve({ creators: demoCreators, streams: demoStreams });
+  return catalogPromise;
+}
+
 export async function getCreators(): Promise<Creator[]> {
-  return creators;
+  return (await catalog()).creators;
 }
 
 export async function getCreator(slug: string): Promise<Creator | undefined> {
-  return creators.find((c) => c.slug === slug);
+  return (await catalog()).creators.find((c) => c.slug === slug);
 }
 
 export async function getStream(id: string): Promise<Stream | undefined> {
-  return streams.find((s) => s.id === id);
+  return (await catalog()).streams.find((s) => s.id === id);
 }
 
 export async function getAllStreamIds(): Promise<string[]> {
-  return streams.map((s) => s.id);
+  return (await catalog()).streams.map((s) => s.id);
 }
 
 export async function getLiveStreams(): Promise<Stream[]> {
+  const { streams } = await catalog();
   return streams.filter((s) => s.live).sort((a, b) => (b.viewers ?? 0) - (a.viewers ?? 0));
 }
 
 export async function getTopStreams(limit = 10): Promise<Stream[]> {
+  const { streams } = await catalog();
   return streams
     .filter((s) => !s.live && s.votes >= MIN_VOTES)
     .sort((a, b) => b.rating - a.rating || b.votes - a.votes)
     .slice(0, limit);
 }
 
+/** Streams terminados más recientes: rellena el inicio mientras no haya votos suficientes. */
+export async function getRecentStreams(limit = 10): Promise<Stream[]> {
+  const { streams } = await catalog();
+  return streams
+    .filter((s) => !s.live)
+    .sort((a, b) => b.startedAt.localeCompare(a.startedAt))
+    .slice(0, limit);
+}
+
 export async function getStreamsByCreator(slug: string): Promise<Stream[]> {
+  const { streams } = await catalog();
   return streams
     .filter((s) => s.creatorSlug === slug)
     .sort((a, b) => Number(b.live) - Number(a.live) || b.startedAt.localeCompare(a.startedAt));
 }
 
 export async function getTopMoments(limit = 6): Promise<Array<Moment & { stream: Stream }>> {
+  const { streams } = await catalog();
   return streams
     .flatMap((stream) => stream.moments.map((m) => ({ ...m, stream })))
-    .sort((a, b) => b.rating - a.rating)
+    .sort((a, b) => b.rating - a.rating || b.stream.startedAt.localeCompare(a.stream.startedAt))
     .slice(0, limit);
 }
 
-export async function getReviews(streamId: string): Promise<Review[]> {
-  return reviews.filter((r) => r.streamId === streamId).sort((a, b) => b.likes - a.likes);
+/** Reseñas de demostración; con Supabase las carga el navegador. */
+export async function getDemoReviews(streamId: string): Promise<Review[]> {
+  if (isSupabaseConfigured) return [];
+  return demoReviews.filter((r) => r.streamId === streamId).sort((a, b) => b.likes - a.likes);
 }
 
 export async function getTopCreators(): Promise<Array<Creator & { rating: number; votes: number }>> {
+  const { creators, streams } = await catalog();
   return creators
     .map((c) => {
       const rated = streams.filter((s) => s.creatorSlug === c.slug && s.votes >= MIN_VOTES);
@@ -357,6 +395,7 @@ export async function getTopCreators(): Promise<Array<Creator & { rating: number
     .sort((a, b) => b.rating - a.rating);
 }
 
-export function creatorOf(stream: Stream): Creator | undefined {
-  return creators.find((c) => c.slug === stream.creatorSlug);
+export async function getCreatorOf(stream: Stream): Promise<Creator | undefined> {
+  return (await catalog()).creators.find((c) => c.slug === stream.creatorSlug);
 }
+

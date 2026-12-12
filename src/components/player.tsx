@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { platformLabel, type Platform } from "@/lib/catalog";
+import { platformLabel, type Platform } from "@/lib/platforms";
 import { PlayIcon } from "./icons";
 
 /**

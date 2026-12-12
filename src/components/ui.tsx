@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { platformLabel, type Platform } from "@/lib/catalog";
+import { platformLabel, type Platform } from "@/lib/platforms";
 import { formatCount, formatRating } from "@/lib/format";
 import { emptyScenes, type EmptyScene } from "./empty-scenes";
 

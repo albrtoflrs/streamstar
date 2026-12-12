@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { MomentChip, PosterCard, StreamCard } from "@/components/cards";
 import { EmptyState } from "@/components/ui";
-import { getLiveStreams, getTopMoments, getTopStreams } from "@/lib/catalog";
+import { getLiveStreams, getRecentStreams, getTopMoments, getTopStreams } from "@/lib/catalog";
 
 export default async function HomePage() {
-  const [live, top, moments] = await Promise.all([getLiveStreams(), getTopStreams(10), getTopMoments(6)]);
+  const [live, top, recent, moments] = await Promise.all([getLiveStreams(), getTopStreams(10), getRecentStreams(10), getTopMoments(6)]);
+  // Mientras no haya votos suficientes para un ranking, se muestran los últimos streams.
+  const ranked = top.length > 0;
+  const shelf = ranked ? top : recent;
 
   return (
     <>
@@ -48,15 +51,15 @@ export default async function HomePage() {
       <section className="ss-container ss-section" aria-labelledby="mejores">
         <div className="ss-section__head">
           <h2 id="mejores" className="ss-section__title">
-            Lo mejor de la semana
+            {ranked ? "Lo mejor de la semana" : "Recién terminados"}
           </h2>
           <Link href="/rankings" className="ss-section__link">
             Rankings
           </Link>
         </div>
         <div className="ss-row">
-          {top.map((s, i) => (
-            <PosterCard key={s.id} stream={s} rank={i + 1} />
+          {shelf.map((s, i) => (
+            <PosterCard key={s.id} stream={s} rank={ranked ? i + 1 : undefined} />
           ))}
         </div>
       </section>

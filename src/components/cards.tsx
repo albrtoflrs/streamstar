@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { creatorOf, MIN_VOTES, type Creator, type Moment, type Review, type Stream } from "@/lib/catalog";
+import type { Creator, Moment, Review, Stream } from "@/lib/catalog";
+import { MIN_VOTES } from "@/lib/rules";
 import { formatCount, formatDate, formatDuration, formatRating, formatTimestamp } from "@/lib/format";
 import { ClockIcon, HeartIcon } from "./icons";
 import { Avatar, LiveBadge, PlatformBadge, Stars, Thumb } from "./ui";
@@ -23,21 +24,20 @@ function RatingInline({ stream }: { stream: Stream }) {
 }
 
 export function StreamCard({ stream, index = 0 }: { stream: Stream; index?: number }) {
-  const creator = creatorOf(stream);
   return (
     <Link
       href={`/stream/${stream.id}`}
       className="ss-card ss-stream ss-rise"
       style={{ ["--i" as string]: index, maxWidth: "none" }}
     >
-      <Thumb initials={creator?.initials ?? "SS"}>
+      <Thumb initials={stream.creatorInitials}>
         <span className="ss-thumb__tl">{stream.live ? <LiveBadge viewers={stream.viewers} /> : <PlatformBadge platform={stream.platform} />}</span>
         {!stream.live && <span className="ss-thumb__br">{formatDuration(stream.durationMin)}</span>}
       </Thumb>
       <div className="ss-stream__body">
         <h3 className="ss-stream__title">{stream.title}</h3>
         <div className="ss-stream__row">
-          <b>{creator?.name}</b>
+          <b>{stream.creatorName}</b>
           <span aria-hidden="true">·</span>
           <span>{stream.category}</span>
           {stream.live && (
@@ -57,19 +57,24 @@ export function StreamCard({ stream, index = 0 }: { stream: Stream; index?: numb
 }
 
 export function PosterCard({ stream, rank }: { stream: Stream; rank?: number }) {
-  const creator = creatorOf(stream);
   return (
     <Link href={`/stream/${stream.id}`} className="ss-poster">
-      <Thumb initials={creator?.initials ?? "SS"} poster>
+      <Thumb initials={stream.creatorInitials} poster>
         {rank !== undefined && <span className="ss-poster__rank">{rank}</span>}
       </Thumb>
       <p className="ss-poster__title">{stream.title}</p>
-      <span className="ss-rating-inline" style={{ fontSize: 15 }}>
-        <Stars value={stream.rating} size="sm" />
-        {formatRating(stream.rating)}
-      </span>
+      {stream.votes >= MIN_VOTES ? (
+        <span className="ss-rating-inline" style={{ fontSize: 15 }}>
+          <Stars value={stream.rating} size="sm" />
+          {formatRating(stream.rating)}
+        </span>
+      ) : (
+        <span className="ss-muted" style={{ fontSize: 13 }}>
+          Sin nota todavía
+        </span>
+      )}
       <span className="ss-muted" style={{ fontSize: 13 }}>
-        {creator?.name}
+        {stream.creatorName}
       </span>
     </Link>
   );
@@ -114,9 +119,11 @@ export function ReviewCard({ review }: { review: Review }) {
           <b>{review.author}</b>
           <span>{formatDate(review.createdAt)}</span>
         </div>
-        <span style={{ marginLeft: "auto" }}>
-          <Stars value={review.rating} size="sm" />
-        </span>
+        {review.rating > 0 && (
+          <span style={{ marginLeft: "auto" }}>
+            <Stars value={review.rating} size="sm" />
+          </span>
+        )}
       </header>
       {review.spoiler ? (
         <details>

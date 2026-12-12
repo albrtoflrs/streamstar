@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { getBrowserClient, useSessionUser } from "@/lib/supabase/client";
 
 const labels: Record<number, string> = {
   0.5: "Muy malo",
@@ -16,23 +17,72 @@ const labels: Record<number, string> = {
   5: "Obra maestra",
 };
 
+const fmt = (v: number) => String(v).replace(".", ",");
+
 /**
  * Entrada de calificación con 5 estrellas en medias.
- * - final: nota oficial de un stream terminado (de 0,5 a 5).
- * - live: voto del termómetro (de 1 a 5, una vez cada 5 minutos).
- * Guardar el voto exige cuenta; sin sesión, el botón lleva a Entrar.
+ * - final: nota oficial de un stream terminado (de 0,5 a 5), una por usuario y editable.
+ * - live: voto del termómetro (de 1 a 5, una vez cada 5 minutos; lo impone la base de datos).
+ * Sin sesión, el botón lleva a Entrar. Sin Supabase (demo) no guarda nada.
  */
-export function RateInput({ mode }: { mode: "final" | "live" }) {
+export function RateInput({ mode, streamUuid, onSaved }: { mode: "final" | "live"; streamUuid?: string; onSaved?: () => void }) {
   const id = useId();
+  const user = useSessionUser();
   const min = mode === "live" ? 1 : 0.5;
   const step = mode === "live" ? 1 : 0.5;
   const [value, setValue] = useState(0);
+  const [saved, setSaved] = useState(0);
   const [bump, setBump] = useState(0);
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  // Carga la nota que ya puso este usuario.
+  useEffect(() => {
+    const supabase = getBrowserClient();
+    if (mode !== "final" || !supabase || !streamUuid || !user) return;
+    supabase
+      .from("ratings")
+      .select("score")
+      .eq("user_id", user.id)
+      .eq("kind", "stream")
+      .eq("target_id", streamUuid)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data) {
+          setValue(Number(data.score));
+          setSaved(Number(data.score));
+        }
+      });
+  }, [mode, streamUuid, user]);
+
+  async function save() {
+    const supabase = getBrowserClient();
+    if (!supabase || !streamUuid || !user || !value) return;
+    setBusy(true);
+    setMessage("");
+    const { error } =
+      mode === "final"
+        ? await supabase
+            .from("ratings")
+            .upsert({ user_id: user.id, kind: "stream", target_id: streamUuid, score: value }, { onConflict: "user_id,kind,target_id" })
+        : await supabase.from("live_votes").insert({ stream_id: streamUuid, user_id: user.id, score: value });
+    setBusy(false);
+    if (error) {
+      setMessage(error.message.includes("5 minutos") ? "Ya votaste hace poco. Puedes votar una vez cada 5 minutos." : "No se pudo guardar. Inténtalo de nuevo.");
+      return;
+    }
+    setSaved(value);
+    setMessage(mode === "final" ? "Nota guardada." : "Voto enviado. Gracias.");
+    onSaved?.();
+  }
+
+  const canSave = Boolean(streamUuid && user);
+  const hint = value ? labels[value] : mode === "live" ? "Puedes votar una vez cada 5 minutos." : "Toca o arrastra sobre las estrellas.";
 
   return (
     <div style={{ display: "grid", gap: "var(--space-2)" }}>
       <label htmlFor={id} style={{ fontWeight: 700, fontSize: 14 }}>
-        {mode === "live" ? "¿Cómo va el directo ahora?" : "Tu nota"}
+        {mode === "live" ? "¿Cómo va el directo ahora?" : saved ? "Tu nota" : "Califica este stream"}
       </label>
       <div className="ss-rate">
         <div className="ss-rate__track">
@@ -43,10 +93,11 @@ export function RateInput({ mode }: { mode: "final" | "live" }) {
             max={5}
             step={step}
             value={value || min}
-            aria-valuetext={value ? `${String(value).replace(".", ",")} estrellas, ${labels[value] ?? ""}` : "Sin calificar"}
+            aria-valuetext={value ? `${fmt(value)} estrellas, ${labels[value] ?? ""}` : "Sin calificar"}
             onChange={(e) => {
               setValue(Number(e.target.value));
               setBump((n) => n + 1);
+              setMessage("");
             }}
           />
           <span
@@ -57,15 +108,32 @@ export function RateInput({ mode }: { mode: "final" | "live" }) {
           />
         </div>
         <output htmlFor={id} className="ss-rate__out">
-          {value ? String(value).replace(".", ",") : "–"}
+          {value ? fmt(value) : "–"}
         </output>
       </div>
-      <span className="ss-muted" style={{ fontSize: 13, minHeight: 18 }}>
-        {value ? labels[value] : mode === "live" ? "Puedes votar una vez cada 5 minutos." : "Toca o arrastra sobre las estrellas."}
+      <span role="status" aria-live="polite" className="ss-muted" style={{ fontSize: 13, minHeight: 18 }}>
+        {message || hint}
       </span>
-      <Link href="/entrar" className="ss-btn ss-btn--secondary" aria-disabled={!value} tabIndex={value ? undefined : -1} style={value ? undefined : { pointerEvents: "none" }}>
-        Entra para guardar tu voto
-      </Link>
+      {canSave ? (
+        <button
+          type="button"
+          className="ss-btn ss-btn--primary"
+          onClick={save}
+          disabled={!value || busy || (mode === "final" && value === saved)}
+        >
+          {busy ? "Guardando…" : mode === "live" ? "Enviar voto" : saved ? "Cambiar nota" : "Guardar nota"}
+        </button>
+      ) : streamUuid && user === undefined ? null : (
+        <Link
+          href="/entrar"
+          className="ss-btn ss-btn--secondary"
+          aria-disabled={!value}
+          tabIndex={value ? undefined : -1}
+          style={value ? undefined : { pointerEvents: "none" }}
+        >
+          {streamUuid ? "Entra para guardar tu voto" : "Disponible al conectar la base de datos"}
+        </Link>
+      )}
     </div>
   );
 }
