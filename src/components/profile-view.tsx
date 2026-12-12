@@ -6,6 +6,7 @@ import { loadProfile, updateProfile, USERNAME_RE, type ProfileData } from "@/lib
 import { getBrowserClient, useSessionUser } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { formatDate, formatRating } from "@/lib/format";
+import { AccountSection } from "./account-section";
 import { ReportButton } from "./report-button";
 import { Avatar, EmptyState, PlatformBadge, Stars } from "./ui";
 
@@ -225,6 +226,7 @@ export function ProfileView({ username }: { username?: string }) {
       </div>
 
       {isMine && <p className="ss-muted" style={{ margin: 0, fontSize: 14 }}>Tus notas y reseñas son públicas. Tu email no se muestra.</p>}
+      {isMine && <AccountSection userId={profile.id} username={profile.username} />}
     </div>
   );
 }
