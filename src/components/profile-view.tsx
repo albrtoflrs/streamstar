@@ -3,10 +3,26 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { loadProfile, updateProfile, USERNAME_RE, type ProfileData } from "@/lib/profiles";
-import { useSessionUser } from "@/lib/supabase/client";
+import { getBrowserClient, useSessionUser } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { formatDate, formatRating } from "@/lib/format";
+import { ReportButton } from "./report-button";
 import { Avatar, EmptyState, PlatformBadge, Stars } from "./ui";
+
+/** Enlace al panel de moderación, solo para moderadores. */
+function ModeratorLink() {
+  const [mod, setMod] = useState(false);
+  useEffect(() => {
+    getBrowserClient()
+      ?.rpc("am_i_moderator")
+      .then(({ data }) => setMod(data === true));
+  }, []);
+  return mod ? (
+    <Link href="/moderacion" className="ss-btn ss-btn--ghost">
+      Panel de moderación
+    </Link>
+  ) : null;
+}
 
 type State = { kind: "loading" } | { kind: "missing" } | { kind: "error" } | { kind: "ready"; data: ProfileData };
 
@@ -83,9 +99,17 @@ export function ProfileView({ username }: { username?: string }) {
           {profile.bio && <p style={{ margin: "var(--space-2) 0 0", maxWidth: "60ch", whiteSpace: "pre-line" }}>{profile.bio}</p>}
         </div>
         {isMine && !editing && (
-          <button type="button" className="ss-btn ss-btn--secondary" onClick={() => setEditing(true)}>
-            Editar perfil
-          </button>
+          <div style={{ display: "flex", gap: "var(--space-2)", flexWrap: "wrap" }}>
+            <button type="button" className="ss-btn ss-btn--secondary" onClick={() => setEditing(true)}>
+              Editar perfil
+            </button>
+            <ModeratorLink />
+          </div>
+        )}
+        {!isMine && user !== undefined && (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            <ReportButton type="profile" targetId={profile.id} />
+          </div>
         )}
       </header>
 

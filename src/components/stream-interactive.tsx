@@ -10,6 +10,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { Review } from "@/lib/catalog";
 import { getBrowserClient, useSessionUser } from "@/lib/supabase/client";
+import { ReportButton } from "./report-button";
 import { ReviewActions } from "./review-actions";
 import { ReviewCard } from "./cards";
 import { RateInput } from "./rate-input";
@@ -265,7 +266,11 @@ export function Reviews({ streamUuid, initial }: { streamUuid?: string; initial:
           <ReviewCard
             key={r.id}
             review={r}
-            actions={streamUuid ? <ReviewActions reviewId={r.id} likes={r.likes} liked={r.liked ?? false} comments={r.comments ?? 0} /> : undefined}
+            actions={
+              streamUuid ? (
+                <ReviewActions reviewId={r.id} likes={r.likes} liked={r.liked ?? false} comments={r.comments ?? 0} extra={<ReportButton type="review" targetId={r.id} />} />
+              ) : undefined
+            }
           />
         ))
       ) : (

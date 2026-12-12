@@ -5,6 +5,7 @@ import { formatDate, formatDuration } from "@/lib/format";
 import { EndLiveButton } from "./end-live-button";
 import { MomentsSection } from "./moments";
 import { Player } from "./player";
+import { ReportButton } from "./report-button";
 import { LiveScore, LiveThermometer, Reviews } from "./stream-interactive";
 import { LiveBadge, PlatformBadge } from "./ui";
 
@@ -48,6 +49,14 @@ export function StreamDetail({
             ) : (
               <strong>{creator.name}</strong>
             ))}
+          {stream.addedBy && stream.uuid && (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+              <span className="ss-muted" style={{ fontSize: 13 }}>
+                Añadido por la comunidad.
+              </span>
+              <ReportButton type="stream" targetId={stream.uuid} />
+            </div>
+          )}
         </div>
 
         <aside className="ss-card" style={{ padding: "var(--space-5)", display: "grid", gap: "var(--space-5)", alignContent: "start", alignSelf: "start" }}>

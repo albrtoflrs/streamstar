@@ -5,6 +5,7 @@ import { useCallback, useState } from "react";
 import { formatCount, formatDate } from "@/lib/format";
 import { getBrowserClient, useSessionUser } from "@/lib/supabase/client";
 import { CommentIcon, HeartIcon } from "./icons";
+import { ReportButton } from "./report-button";
 
 type Comment = { id: string; userId: string; author: string; username: string; body: string; createdAt: string };
 
@@ -145,11 +146,15 @@ export function ReviewActions({
                     <span className="ss-muted">· {formatDate(c.createdAt)}</span>
                   </span>
                   <p style={{ margin: "2px 0 0", whiteSpace: "pre-line", overflowWrap: "anywhere" }}>{c.body}</p>
-                  {user?.id === c.userId && (
-                    <button type="button" className="ss-linkbtn ss-muted" style={{ fontSize: 13 }} onClick={() => remove(c.id)}>
-                      Borrar
-                    </button>
-                  )}
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginTop: 4 }}>
+                    {user?.id === c.userId ? (
+                      <button type="button" className="ss-linkbtn ss-muted" style={{ fontSize: 13 }} onClick={() => remove(c.id)}>
+                        Borrar
+                      </button>
+                    ) : (
+                      <ReportButton type="comment" targetId={c.id} compact />
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>
