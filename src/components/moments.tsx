@@ -9,6 +9,7 @@ import { getBrowserClient, useSessionUser } from "@/lib/supabase/client";
 import { ClockIcon } from "./icons";
 import { seekTo } from "./player";
 import { RateInput } from "./rate-input";
+import { ReportButton } from "./report-button";
 import { Stars } from "./ui";
 
 type Item = Moment & { votes: number };
@@ -127,8 +128,13 @@ export function MomentsSection({ streamUuid, initial, canSeek }: { streamUuid?: 
                 )}
               </div>
               {open === m.id && m.uuid && (
-                <div style={{ paddingTop: "var(--space-3)", maxWidth: 360 }}>
-                  <RateInput mode="final" kind="moment" streamUuid={m.uuid} onSaved={reload} />
+                <div style={{ paddingTop: "var(--space-3)", display: "grid", gap: "var(--space-3)" }}>
+                  <div style={{ maxWidth: 360 }}>
+                    <RateInput mode="final" kind="moment" streamUuid={m.uuid} onSaved={reload} />
+                  </div>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                    <ReportButton type="moment" targetId={m.uuid} />
+                  </div>
                 </div>
               )}
             </li>
