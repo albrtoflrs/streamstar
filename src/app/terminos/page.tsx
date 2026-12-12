@@ -36,7 +36,7 @@ export default function TermsPage() {
         <li>Eres responsable de lo que se haga con tu cuenta. Si crees que alguien entró sin permiso, avísanos.</li>
         <li>Tu nombre de usuario no puede imitar a otra persona, a un creador o a una marca, ni ser ofensivo.</li>
         <li>
-          Puedes borrar tu cuenta cuando quieras escribiendo a <Mail />.
+          Puedes borrar tu cuenta cuando quieras desde tu perfil, en «Tu cuenta», o escribiendo a <Mail />.
         </li>
       </ul>
 

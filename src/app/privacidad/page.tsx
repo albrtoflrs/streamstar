@@ -158,19 +158,22 @@ export default function PrivacyPage() {
       <p>En cualquier momento puedes pedirnos:</p>
       <ul>
         <li>
-          <strong>Acceso</strong>: saber qué datos tuyos tratamos y obtener una copia.
+          <strong>Acceso</strong>: saber qué datos tuyos tratamos y obtener una copia. Puedes descargarla tú mismo desde tu perfil, en
+          «Tu cuenta».
         </li>
         <li>
           <strong>Rectificación</strong>: corregir datos inexactos. Casi todo lo puedes cambiar tú desde tu perfil.
         </li>
         <li>
-          <strong>Supresión</strong>: borrar tu cuenta y tus datos.
+          <strong>Supresión</strong>: borrar tu cuenta y tus datos. Puedes hacerlo tú mismo desde tu perfil; los streams y momentos que
+          añadiste se conservan sin tu nombre.
         </li>
         <li>
           <strong>Limitación</strong>: que dejemos de usar tus datos mientras resolvemos una reclamación.
         </li>
         <li>
-          <strong>Portabilidad</strong>: recibir tus notas y reseñas en un formato que puedas llevarte a otro servicio.
+          <strong>Portabilidad</strong>: recibir tus notas y reseñas en un formato que puedas llevarte a otro servicio (la descarga del
+          perfil es un archivo JSON).
         </li>
         <li>
           <strong>Oposición</strong>: que dejemos de tratar tus datos por interés legítimo, salvo que haya motivos legítimos imperiosos
