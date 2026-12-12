@@ -2,8 +2,8 @@ import Link from "next/link";
 import type { Review, Stream } from "@/lib/catalog";
 import { MIN_VOTES } from "@/lib/rules";
 import { formatDate, formatDuration } from "@/lib/format";
-import { MomentChip } from "./cards";
 import { EndLiveButton } from "./end-live-button";
+import { MomentsSection } from "./moments";
 import { Player } from "./player";
 import { LiveScore, LiveThermometer, Reviews } from "./stream-interactive";
 import { LiveBadge, PlatformBadge } from "./ui";
@@ -73,17 +73,7 @@ export function StreamDetail({
         <h2 id="momentos" className="ss-section__title">
           Momentos
         </h2>
-        {stream.moments.length ? (
-          <div style={{ display: "flex", gap: "var(--space-2)", flexWrap: "wrap" }}>
-            {stream.moments.map((m) => (
-              <MomentChip key={m.id} moment={m} streamId={stream.id} />
-            ))}
-          </div>
-        ) : (
-          <p className="ss-muted" style={{ margin: 0 }}>
-            Todavía no hay momentos marcados en este stream.
-          </p>
-        )}
+        <MomentsSection streamUuid={stream.uuid} initial={stream.moments} canSeek={Boolean(stream.embedId) && !stream.live} />
       </section>
 
       <section className="ss-section" style={{ paddingBlock: 0 }} aria-labelledby="resenas">

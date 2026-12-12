@@ -25,7 +25,20 @@ const fmt = (v: number) => String(v).replace(".", ",");
  * - live: voto del termómetro (de 1 a 5, una vez cada 5 minutos; lo impone la base de datos).
  * Sin sesión, el botón lleva a Entrar. Sin Supabase (demo) no guarda nada.
  */
-export function RateInput({ mode, streamUuid, onSaved }: { mode: "final" | "live"; streamUuid?: string; onSaved?: () => void }) {
+export function RateInput({
+  mode,
+  streamUuid,
+  onSaved,
+  kind = "stream",
+  label,
+}: {
+  mode: "final" | "live";
+  /** UUID de lo que se califica: un stream o, con kind="moment", un momento. */
+  streamUuid?: string;
+  onSaved?: () => void;
+  kind?: "stream" | "moment";
+  label?: string;
+}) {
   const id = useId();
   const user = useSessionUser();
   const min = mode === "live" ? 1 : 0.5;
@@ -44,7 +57,7 @@ export function RateInput({ mode, streamUuid, onSaved }: { mode: "final" | "live
       .from("ratings")
       .select("score")
       .eq("user_id", user.id)
-      .eq("kind", "stream")
+      .eq("kind", kind)
       .eq("target_id", streamUuid)
       .maybeSingle()
       .then(({ data }) => {
@@ -53,7 +66,7 @@ export function RateInput({ mode, streamUuid, onSaved }: { mode: "final" | "live
           setSaved(Number(data.score));
         }
       });
-  }, [mode, streamUuid, user]);
+  }, [mode, streamUuid, user, kind]);
 
   async function save() {
     const supabase = getBrowserClient();
@@ -64,7 +77,7 @@ export function RateInput({ mode, streamUuid, onSaved }: { mode: "final" | "live
       mode === "final"
         ? await supabase
             .from("ratings")
-            .upsert({ user_id: user.id, kind: "stream", target_id: streamUuid, score: value }, { onConflict: "user_id,kind,target_id" })
+            .upsert({ user_id: user.id, kind, target_id: streamUuid, score: value }, { onConflict: "user_id,kind,target_id" })
         : await supabase.from("live_votes").insert({ stream_id: streamUuid, user_id: user.id, score: value });
     setBusy(false);
     if (error) {
@@ -82,7 +95,7 @@ export function RateInput({ mode, streamUuid, onSaved }: { mode: "final" | "live
   return (
     <div style={{ display: "grid", gap: "var(--space-2)" }}>
       <label htmlFor={id} style={{ fontWeight: 700, fontSize: 14 }}>
-        {mode === "live" ? "¿Cómo va el directo ahora?" : saved ? "Tu nota" : "Califica este stream"}
+        {label ?? (mode === "live" ? "¿Cómo va el directo ahora?" : saved ? "Tu nota" : kind === "moment" ? "Califica este momento" : "Califica este stream")}
       </label>
       <div className="ss-rate">
         <div className="ss-rate__track">
