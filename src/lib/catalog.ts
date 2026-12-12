@@ -71,6 +71,8 @@ export type Review = {
   id: string;
   streamId: string;
   author: string;
+  /** Nombre de usuario para enlazar al perfil; vacío en la demostración. */
+  authorUsername?: string;
   authorInitials: string;
   rating: number;
   text: string;

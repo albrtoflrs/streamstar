@@ -18,9 +18,9 @@ export function UserMenu() {
 
   return (
     <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
-      <span title={user.name}>
+      <Link href="/perfil" title="Tu perfil" aria-label="Tu perfil" style={{ display: "inline-flex", borderRadius: 999 }}>
         <Avatar initials={user.initials} size={36} ring="brand" />
-      </span>
+      </Link>
       <button type="button" className="ss-btn ss-btn--ghost ss-btn--sm" onClick={() => getBrowserClient()?.auth.signOut()}>
         Salir
       </button>
