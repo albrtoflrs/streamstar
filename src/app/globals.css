@@ -529,3 +529,43 @@ a {
 .ss-author-link:hover {
   text-decoration: underline;
 }
+
+/* ---------------------------------------------------------------------------
+   Momentos
+   --------------------------------------------------------------------------- */
+.ss-moment-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ss-moment-item {
+  padding: var(--space-3);
+  background: var(--bg-100);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.ss-moment-item__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "time title action" "time score action";
+  align-items: center;
+  gap: 2px var(--space-3);
+}
+.ss-moment-item__row > :first-child {
+  grid-area: time;
+}
+.ss-moment-item__title {
+  grid-area: title;
+  overflow-wrap: anywhere;
+}
+.ss-moment-item__score {
+  grid-area: score;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ss-moment-item__row > .ss-btn {
+  grid-area: action;
+}
