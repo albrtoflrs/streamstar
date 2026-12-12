@@ -82,6 +82,9 @@ export type Review = {
   text: string;
   spoiler: boolean;
   likes: number;
+  /** Datos en vivo (solo con Supabase). */
+  liked?: boolean;
+  comments?: number;
   createdAt: string;
 };
 

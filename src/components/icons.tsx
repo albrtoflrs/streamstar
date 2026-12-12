@@ -62,3 +62,19 @@ export function MailIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function CommentIcon(props: IconProps) {
+  return (
+    <svg {...base} fill="none" stroke="currentColor" {...props}>
+      <path d="M20 12a7 7 0 0 1-10.2 6.23L5 19.5l1.27-4.3A7 7 0 1 1 20 12Z" />
+    </svg>
+  );
+}
+
+export function FlagIcon(props: IconProps) {
+  return (
+    <svg {...base} fill="none" stroke="currentColor" {...props}>
+      <path d="M5 21V4m0 0h11l-2 4 2 4H5" />
+    </svg>
+  );
+}
