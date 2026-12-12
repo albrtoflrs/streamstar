@@ -116,7 +116,13 @@ export function ReviewCard({ review }: { review: Review }) {
       <header className="ss-review__head">
         <Avatar initials={review.authorInitials} size={40} />
         <div className="ss-review__who">
-          <b>{review.author}</b>
+          {review.authorUsername ? (
+            <Link href={`/usuario/?u=${review.authorUsername}`} className="ss-author-link">
+              <b>{review.author}</b>
+            </Link>
+          ) : (
+            <b>{review.author}</b>
+          )}
           <span>{formatDate(review.createdAt)}</span>
         </div>
         {review.rating > 0 && (

@@ -82,7 +82,7 @@ export default function PrivacyPage() {
           </tr>
           <tr>
             <td>Perfil</td>
-            <td>Foto, biografía y si tu diario es público, si decides completarlos.</td>
+            <td>Foto y biografía, si decides completarlas.</td>
             <td>Mostrar tu perfil a la comunidad. Ejecución del contrato.</td>
             <td>Mientras tengas la cuenta, o hasta que los borres.</td>
           </tr>
@@ -122,8 +122,7 @@ export default function PrivacyPage() {
       <h2>3. Qué es público</h2>
       <p>
         StreamStar es una red social: tu nombre de usuario, nombre visible, foto, biografía, notas y reseñas se ven en la web, también
-        sin iniciar sesión, y pueden aparecer en buscadores. Si marcas tu diario como privado, ocultamos la lista de lo que has visto,
-        pero tus reseñas publicadas siguen visibles en la página de cada stream. Piénsalo antes de publicar datos personales en una
+        sin iniciar sesión, y pueden aparecer en buscadores. Piénsalo antes de publicar datos personales en una
         reseña.
       </p>
 

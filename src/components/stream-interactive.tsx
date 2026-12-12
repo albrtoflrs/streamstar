@@ -156,7 +156,8 @@ export function Reviews({ streamUuid, initial }: { streamUuid?: string; initial:
       return {
         id: r.id,
         streamId: streamUuid,
-        author: name,
+        author: p?.display_name ?? name,
+        authorUsername: p?.username,
         authorInitials: (p?.display_name ?? name).slice(0, 2).toUpperCase(),
         rating: Number(ratings?.find((x) => x.user_id === r.user_id)?.score ?? 0),
         text: r.body,
