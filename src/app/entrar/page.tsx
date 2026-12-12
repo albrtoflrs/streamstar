@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import type { Metadata } from "next";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { LoginForm } from "./login-form";
@@ -14,8 +15,8 @@ export default function SignInPage() {
       <div className="ss-card" style={{ width: "100%", maxWidth: 440, padding: "var(--space-6) var(--space-5)", display: "grid", gap: "var(--space-5)" }}>
         <div style={{ display: "grid", gap: "var(--space-2)", textAlign: "center" }}>
           <picture style={{ justifySelf: "center" }}>
-            <source srcSet="/brand/mark-ink.svg" media="(prefers-color-scheme: light)" />
-            <img src="/brand/mark-cream.svg" alt="" width={56} height={56} className="ss-logo-load" />
+            <source srcSet={asset("/brand/mark-ink.svg")} media="(prefers-color-scheme: light)" />
+            <img src={asset("/brand/mark-cream.svg")} alt="" width={56} height={56} className="ss-logo-load" />
           </picture>
           <h1 className="ss-h1" style={{ fontSize: 28, lineHeight: "32px" }}>
             Entra en StreamStar

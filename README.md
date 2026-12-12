@@ -34,6 +34,18 @@ public/brand/          Logos de StreamStar
 supabase/migrations/   Esquema de la base de datos con seguridad por filas (RLS)
 ```
 
+## Publicar en GitHub Pages (versión de demostración)
+
+GitHub Pages solo sirve archivos estáticos, así que ahí la web funciona en modo demostración: sin inicio de sesión, sin votos guardados y sin las cabeceras de seguridad de `next.config.ts`. Para la versión completa, usa Vercel (más abajo).
+
+1. Fusiona el pull request en `main`.
+2. En GitHub, abre el repositorio → **Settings → Pages**.
+3. En **Build and deployment → Source**, elige **GitHub Actions**.
+4. Ve a **Actions → Publicar en GitHub Pages → Run workflow** (o sube cualquier cambio a `main`).
+5. La web queda en `https://albrtoflrs.github.io/streamstar/`.
+
+El flujo `.github/workflows/pages.yml` ejecuta `scripts/build-pages.sh`, que exporta la web a `out/` con el prefijo `/streamstar`.
+
 ## Publicar en Vercel (desde el móvil)
 
 1. Entra en [vercel.com](https://vercel.com) con tu cuenta de GitHub.

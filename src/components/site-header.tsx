@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import Link from "next/link";
 import { Suspense } from "react";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -8,10 +9,10 @@ function Logo() {
   return (
     <Link href="/" aria-label="StreamStar, inicio" className="ss-logo">
       <picture>
-        <source srcSet="/brand/mark-ink.svg" media="(max-width: 520px) and (prefers-color-scheme: light)" />
-        <source srcSet="/brand/mark-cream.svg" media="(max-width: 520px)" />
-        <source srcSet="/brand/lockup-on-light.svg" media="(prefers-color-scheme: light)" />
-        <img src="/brand/lockup-on-dark.svg" alt="StreamStar" width={147} height={40} className="ss-logo-load" />
+        <source srcSet={asset("/brand/mark-ink.svg")} media="(max-width: 520px) and (prefers-color-scheme: light)" />
+        <source srcSet={asset("/brand/mark-cream.svg")} media="(max-width: 520px)" />
+        <source srcSet={asset("/brand/lockup-on-light.svg")} media="(prefers-color-scheme: light)" />
+        <img src={asset("/brand/lockup-on-dark.svg")} alt="StreamStar" width={147} height={40} className="ss-logo-load" />
       </picture>
     </Link>
   );

@@ -2,6 +2,14 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
 
+/**
+ * Modo GitHub Pages: exporta la web como archivos estáticos en /out.
+ * Lo activa el flujo .github/workflows/pages.yml con GITHUB_PAGES=true.
+ * En Pages no hay servidor: sin login, sin proxy y sin cabeceras propias.
+ */
+const isPages = process.env.GITHUB_PAGES === "true";
+const basePath = isPages ? process.env.PAGES_BASE_PATH ?? "/streamstar" : "";
+
 // Origen de Supabase (API REST, Auth y Realtime). Vacío hasta configurar las variables.
 const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin : "";
 const supabaseWs = supabaseOrigin.replace(/^https:/, "wss:");
@@ -40,21 +48,33 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
-const nextConfig: NextConfig = {
+const turbopack: NextConfig["turbopack"] = {
+  rules: {
+    "*.css": {
+      loaders: ["@tailwindcss/turbopack"],
+      as: "*.css",
+    },
+  },
+};
+
+const serverConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  turbopack,
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
 };
 
-export default nextConfig;
+// Cache Components y Partial Prefetching aún no funcionan con la exportación estática.
+const pagesConfig: NextConfig = {
+  output: "export",
+  basePath,
+  trailingSlash: true,
+  images: { unoptimized: true },
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  turbopack,
+};
+
+export default isPages ? pagesConfig : serverConfig;
