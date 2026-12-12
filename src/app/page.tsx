@@ -25,6 +25,9 @@ export default async function HomePage() {
           <Link href="/rankings" className="ss-btn ss-btn--secondary">
             Ver rankings
           </Link>
+          <Link href="/anadir" className="ss-btn ss-btn--ghost">
+            + Añadir un stream
+          </Link>
         </div>
       </section>
 

@@ -65,6 +65,10 @@ export type Stream = {
   moments: Moment[];
   /** Identificador para el reproductor oficial; vacío en la demostración. */
   embedId?: string;
+  /** Enlace original en la plataforma (streams añadidos por la comunidad). */
+  sourceUrl?: string;
+  /** Quién lo añadió (id de perfil); puede cerrar el directo. */
+  addedBy?: string;
 };
 
 export type Review = {
