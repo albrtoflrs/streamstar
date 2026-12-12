@@ -102,3 +102,9 @@ npm run lint
 Las páginas `/terminos`, `/normas`, `/privacidad`, `/cookies` y `/aviso-legal` toman los datos del responsable de `src/lib/legal.ts`. Sustituye allí los marcadores `{{TITULAR_NOMBRE}}`, `{{TITULAR_DOCUMENTO}}`, `{{TITULAR_DOMICILIO}}`, `{{TITULAR_PAIS}}` y `{{TITULAR_EMAIL}}`. Si cambias las cookies, sube `COOKIE_POLICY_VERSION` para volver a preguntar.
 
 Son una base profesional, no asesoría jurídica: revísalos con un abogado de tu país antes de abrir la web al público.
+
+## SEO
+
+- `sitemap.xml` se genera al compilar con todas las páginas fijas, creadores y streams. Envíalo en Google Search Console: `https://albrtoflrs.github.io/streamstar/sitemap.xml`.
+- `robots.txt` solo tiene efecto con dominio propio (los buscadores lo leen en la raíz del dominio). Para usar uno, define `NEXT_PUBLIC_SITE_ORIGIN` y deja `PAGES_BASE_PATH` vacío.
+- Imagen para compartir: `public/og.png` (1200×630). Cada stream y creador tiene título, descripción y URL canónica propios.

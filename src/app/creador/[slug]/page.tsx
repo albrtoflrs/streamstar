@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StreamCard } from "@/components/cards";
+import { absoluteUrl, ogImage } from "@/lib/site";
 import { FollowCreatorButton } from "@/components/follow-button";
 import { Avatar, EmptyState, PlatformBadge, Stars } from "@/components/ui";
 import { getCreator, getCreators, getStreamsByCreator, getTopCreators } from "@/lib/catalog";
@@ -15,7 +16,8 @@ export async function generateMetadata({ params }: PageProps<"/creador/[slug]">)
   const { slug } = await params;
   const creator = await getCreator(slug);
   if (!creator) return { title: "Creador no encontrado" };
-  return { title: creator.name, description: `${creator.bio} Califica y reseña los streams de ${creator.name} en StreamStar.` };
+  const description = `${creator.bio} Califica y reseña los streams de ${creator.name} en StreamStar.`.trim();
+  return { title: creator.name, description, openGraph: { title: creator.name, description, type: "profile", images: [ogImage] }, alternates: { canonical: absoluteUrl(`/creador/${creator.slug}/`) } };
 }
 
 export default async function CreatorPage({ params }: PageProps<"/creador/[slug]">) {
