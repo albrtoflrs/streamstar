@@ -275,3 +275,197 @@ a {
     padding-inline: var(--space-3);
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Aviso de cookies
+   --------------------------------------------------------------------------- */
+.ss-cookies {
+  position: fixed;
+  z-index: 50;
+  inset-inline: var(--space-3);
+  bottom: var(--space-3);
+  max-width: 560px;
+  margin-inline: auto;
+  padding: var(--space-5);
+  padding-top: var(--space-4);
+  background: var(--bg-100);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  gap: var(--space-3);
+  max-height: calc(100dvh - 2 * var(--space-3));
+  overflow-y: auto;
+}
+.ss-cookies__title {
+  margin: 0;
+  padding-right: 48px;
+  font: 800 20px/26px var(--font-display);
+}
+.ss-cookies__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+}
+.ss-cookies a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ss-cookies__close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: var(--tap-min, 48px);
+  height: var(--tap-min, 48px);
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 18px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+.ss-cookies__close:hover {
+  background: var(--bg-200);
+  color: var(--ink);
+}
+.ss-cookies__groups {
+  display: grid;
+  gap: var(--space-3);
+  font-size: 14px;
+  line-height: 20px;
+}
+.ss-cookies__group {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.ss-cookies__group input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--cherry);
+}
+.ss-cookies__actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-2);
+}
+.ss-cookies__actions .ss-btn {
+  min-height: var(--tap-min, 48px);
+}
+
+.ss-linkbtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------------------
+   Páginas legales
+   --------------------------------------------------------------------------- */
+.ss-legal {
+  max-width: 72ch;
+  padding-block: var(--space-7);
+  font-size: 16px;
+  line-height: 26px;
+}
+.ss-legal h2 {
+  margin: var(--space-7) 0 var(--space-3);
+  font: 800 22px/28px var(--font-display);
+}
+.ss-legal h3 {
+  margin: var(--space-5) 0 var(--space-2);
+  font: 700 17px/24px var(--font-display);
+}
+.ss-legal p,
+.ss-legal ul,
+.ss-legal ol {
+  margin: 0 0 var(--space-3);
+}
+.ss-legal ul,
+.ss-legal ol {
+  padding-left: 1.25em;
+}
+.ss-legal li + li {
+  margin-top: 6px;
+}
+.ss-legal a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ss-legal__meta {
+  margin-top: var(--space-2);
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+.ss-legal__table-wrap {
+  overflow-x: auto;
+  margin: 0 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.ss-legal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+}
+.ss-legal th,
+.ss-legal td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.ss-legal tr:last-child > * {
+  border-bottom: 0;
+}
+.ss-legal th {
+  font-weight: 700;
+  background: var(--bg-100);
+}
+.ss-legal__summary th {
+  width: 32%;
+}
+.ss-legal__note {
+  padding: var(--space-4);
+  border-left: 3px solid var(--cherry);
+  background: var(--bg-100);
+  border-radius: var(--radius-sm);
+}
+.ss-legal__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.ss-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.ss-footer-links a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

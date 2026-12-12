@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { asset } from "@/lib/asset";
 import type { Metadata } from "next";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -32,7 +33,9 @@ export default function SignInPage() {
         )}
         <LoginForm enabled={isSupabaseConfigured} />
         <p className="ss-muted" style={{ margin: 0, fontSize: 13, textAlign: "center" }}>
-          Al entrar aceptas las normas de la comunidad y la política de privacidad.
+          Al entrar aceptas los <Link href="/terminos">términos de uso</Link> y las{" "}
+          <Link href="/normas">normas de la comunidad</Link>. Así tratamos tus datos:{" "}
+          <Link href="/privacidad">política de privacidad</Link>.
         </p>
       </div>
     </div>

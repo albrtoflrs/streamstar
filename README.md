@@ -96,3 +96,9 @@ npm run lint
 - Termómetro en tiempo real (ahora se actualiza cada minuto) y agregados por minuto en la base de datos.
 - Textos legales (privacidad, cookies, términos) y banner de consentimiento, revisados por un abogado.
 - Dominio definitivo.
+
+## Textos legales
+
+Las páginas `/terminos`, `/normas`, `/privacidad`, `/cookies` y `/aviso-legal` toman los datos del responsable de `src/lib/legal.ts`. Sustituye allí los marcadores `{{TITULAR_NOMBRE}}`, `{{TITULAR_DOCUMENTO}}`, `{{TITULAR_DOMICILIO}}`, `{{TITULAR_PAIS}}` y `{{TITULAR_EMAIL}}`. Si cambias las cookies, sube `COOKIE_POLICY_VERSION` para volver a preguntar.
+
+Son una base profesional, no asesoría jurídica: revísalos con un abogado de tu país antes de abrir la web al público.

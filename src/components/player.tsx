@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { saveConsent, useConsent } from "@/lib/consent";
 import { platformLabel, type Platform } from "@/lib/platforms";
 import { PlayIcon } from "./icons";
 
 /**
  * Reproductor con "fachada": no carga nada de la plataforma hasta que se toca
- * Reproducir. Así no se instalan cookies de terceros sin una acción del usuario
- * y la página carga más rápido.
+ * Reproducir. Si la persona no aceptó las cookies de reproductores, se le pregunta
+ * antes de cargarlo y se le ofrece abrir el video en la plataforma.
  */
 function embedUrl(platform: Platform, embedId: string, live: boolean): string {
   const host = window.location.hostname;
@@ -23,15 +24,29 @@ function embedUrl(platform: Platform, embedId: string, live: boolean): string {
   }
 }
 
+function watchUrl(platform: Platform, embedId: string, live: boolean): string {
+  switch (platform) {
+    case "twitch":
+      return live ? `https://www.twitch.tv/${encodeURIComponent(embedId)}` : `https://www.twitch.tv/videos/${encodeURIComponent(embedId)}`;
+    case "youtube":
+      return `https://www.youtube.com/watch?v=${encodeURIComponent(embedId)}`;
+    case "kick":
+      return `https://kick.com/${encodeURIComponent(embedId)}`;
+  }
+}
+
 export function Player({ platform, embedId, live, title }: { platform: Platform; embedId?: string; live: boolean; title: string }) {
   const [src, setSrc] = useState<string | null>(null);
+  const [asking, setAsking] = useState(false);
+  const consent = useConsent();
+  const name = platformLabel[platform];
 
   if (src) {
     return (
       <div className="ss-thumb" style={{ borderRadius: "var(--radius-lg)" }}>
         <iframe
           src={src}
-          title={`${title} en ${platformLabel[platform]}`}
+          title={`${title} en ${name}`}
           allow="autoplay; fullscreen; picture-in-picture"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
@@ -41,23 +56,57 @@ export function Player({ platform, embedId, live, title }: { platform: Platform;
     );
   }
 
-  return (
-    <div className="ss-thumb" style={{ borderRadius: "var(--radius-lg)", alignContent: "center", gap: "var(--space-3)" }}>
-      {embedId ? (
-        <>
-          <button type="button" className="ss-btn ss-btn--primary" onClick={() => setSrc(embedUrl(platform, embedId, live))}>
-            <PlayIcon />
-            Reproducir en {platformLabel[platform]}
-          </button>
-          <span className="ss-muted" style={{ fontSize: 13, textAlign: "center", paddingInline: 16 }}>
-            Al reproducir se carga el reproductor oficial de {platformLabel[platform]}, que puede usar sus propias cookies.
-          </span>
-        </>
-      ) : (
+  const box = { borderRadius: "var(--radius-lg)", alignContent: "center", justifyItems: "center", gap: "var(--space-3)" } as const;
+
+  if (!embedId) {
+    return (
+      <div className="ss-thumb" style={box}>
         <span className="ss-muted" style={{ fontSize: 14, textAlign: "center", paddingInline: 16 }}>
-          Stream de demostración: aquí irá el reproductor oficial de {platformLabel[platform]}.
+          Stream de demostración: aquí irá el reproductor oficial de {name}.
         </span>
-      )}
+      </div>
+    );
+  }
+
+  const load = () => setSrc(embedUrl(platform, embedId, live));
+
+  if (asking) {
+    return (
+      <div className="ss-thumb" style={{ ...box, paddingInline: 16 }}>
+        <span style={{ fontSize: 14, textAlign: "center", maxWidth: 420, color: "var(--ink)" }}>
+          El reproductor de {name} puede poner sus propias cookies. ¿Lo cargamos?
+        </span>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)", justifyContent: "center" }}>
+          <button type="button" className="ss-btn ss-btn--primary ss-btn--sm" onClick={load}>
+            Cargar esta vez
+          </button>
+          <button
+            type="button"
+            className="ss-btn ss-btn--secondary ss-btn--sm"
+            onClick={() => {
+              saveConsent(true);
+              load();
+            }}
+          >
+            Permitir siempre
+          </button>
+          <a className="ss-btn ss-btn--ghost ss-btn--sm" href={watchUrl(platform, embedId, live)} target="_blank" rel="noopener noreferrer">
+            Ver en {name}
+          </a>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="ss-thumb" style={box}>
+      <button type="button" className="ss-btn ss-btn--primary" onClick={() => (consent?.players ? load() : setAsking(true))}>
+        <PlayIcon />
+        Reproducir en {name}
+      </button>
+      <span className="ss-muted" style={{ fontSize: 13, textAlign: "center", paddingInline: 16 }}>
+        Se carga el reproductor oficial de {name}.
+      </span>
     </div>
   );
 }
