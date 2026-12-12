@@ -569,3 +569,64 @@ a {
 .ss-moment-item__row > .ss-btn {
   grid-area: action;
 }
+
+/* ---------------------------------------------------------------------------
+   Acciones de reseña
+   --------------------------------------------------------------------------- */
+.ss-chipbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-muted);
+  font: 600 13px/16px var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ss-chipbtn:hover:not([disabled]) {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.ss-chipbtn[aria-pressed="true"] {
+  color: var(--cherry-text);
+  border-color: var(--cherry-text);
+}
+.ss-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.ss-comments {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--bg-200);
+  border-radius: var(--radius-md);
+}
+.ss-comments ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ss-textarea {
+  width: 100%;
+  font: 400 16px/24px var(--font-sans);
+  color: var(--ink);
+  background: var(--bg-100);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  resize: vertical;
+}

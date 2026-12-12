@@ -10,6 +10,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { Review } from "@/lib/catalog";
 import { getBrowserClient, useSessionUser } from "@/lib/supabase/client";
+import { ReviewActions } from "./review-actions";
 import { ReviewCard } from "./cards";
 import { RateInput } from "./rate-input";
 import { EmptyState, Score, Thermometer } from "./ui";
@@ -142,6 +143,13 @@ export function Reviews({ streamUuid, initial }: { streamUuid?: string; initial:
       .limit(50);
     if (!rows) return null;
     const userIds = [...new Set(rows.map((r) => r.user_id))];
+    const reviewIds = rows.map((r) => r.id);
+    const [{ data: likeRows }, { data: commentRows }] = reviewIds.length
+      ? await Promise.all([
+          supabase.from("review_likes").select("review_id, user_id").in("review_id", reviewIds),
+          supabase.from("review_comments").select("review_id").in("review_id", reviewIds),
+        ])
+      : [{ data: [] as Array<{ review_id: string; user_id: string }> }, { data: [] as Array<{ review_id: string }> }];
     const [{ data: profiles }, { data: ratings }] = await Promise.all([
       userIds.length
         ? supabase.from("profiles").select("id, username, display_name").in("id", userIds)
@@ -162,7 +170,9 @@ export function Reviews({ streamUuid, initial }: { streamUuid?: string; initial:
         rating: Number(ratings?.find((x) => x.user_id === r.user_id)?.score ?? 0),
         text: r.body,
         spoiler: r.has_spoilers,
-        likes: 0,
+        likes: likeRows?.filter((l) => l.review_id === r.id).length ?? 0,
+        liked: Boolean(user && likeRows?.some((l) => l.review_id === r.id && l.user_id === user.id)),
+        comments: commentRows?.filter((c) => c.review_id === r.id).length ?? 0,
         createdAt: r.created_at,
       };
     });
@@ -251,7 +261,13 @@ export function Reviews({ streamUuid, initial }: { streamUuid?: string; initial:
       ) : null}
 
       {reviews.length ? (
-        reviews.map((r) => <ReviewCard key={r.id} review={r} />)
+        reviews.map((r) => (
+          <ReviewCard
+            key={r.id}
+            review={r}
+            actions={streamUuid ? <ReviewActions reviewId={r.id} likes={r.likes} liked={r.liked ?? false} comments={r.comments ?? 0} /> : undefined}
+          />
+        ))
       ) : (
         <EmptyState scene="esperando" title="Sé la primera reseña" text="Cuenta qué te pareció este stream. Puedes marcarla con aviso de spoiler." />
       )}

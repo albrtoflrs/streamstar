@@ -110,7 +110,7 @@ export function MomentChip({ moment, streamId }: { moment: Moment; streamId: str
   );
 }
 
-export function ReviewCard({ review }: { review: Review }) {
+export function ReviewCard({ review, actions }: { review: Review; actions?: React.ReactNode }) {
   return (
     <article className="ss-card ss-review" style={{ maxWidth: "none" }}>
       <header className="ss-review__head">
@@ -141,10 +141,12 @@ export function ReviewCard({ review }: { review: Review }) {
       ) : (
         <p className="ss-review__text">{review.text}</p>
       )}
-      <footer className="ss-review__foot">
-        <HeartIcon width={16} height={16} />
-        <span className="ss-num">{formatCount(review.likes)} me gusta</span>
-      </footer>
+      {actions ?? (
+        <footer className="ss-review__foot">
+          <HeartIcon width={16} height={16} />
+          <span className="ss-num">{formatCount(review.likes)} me gusta</span>
+        </footer>
+      )}
     </article>
   );
 }
