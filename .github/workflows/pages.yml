@@ -1,0 +1,50 @@
+name: Publicar en GitHub Pages
+
+# Construye la versión estática y la sube a la rama gh-pages.
+# En Settings → Pages, la fuente debe ser "Deploy from a branch" con gh-pages y / (root).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Recompila cada 6 horas para que rankings y catálogo reflejen las notas nuevas.
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - name: Construir versión estática
+        run: ./scripts/build-pages.sh
+        env:
+          PAGES_BASE_PATH: /${{ github.event.repository.name }}
+          # Valores públicos de Supabase: viajan igualmente al navegador y las tablas
+          # están protegidas con RLS. La clave secreta nunca va aquí.
+          NEXT_PUBLIC_SUPABASE_URL: https://ssbdwmrqeqjcpxphuilv.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_jKKO9aq1S1yRz4uUe2d3AA_HWSQUAmS
+          # Añade google,twitch aquí cuando estén activados en Supabase.
+          NEXT_PUBLIC_AUTH_PROVIDERS: ""
+      - name: Subir a la rama gh-pages
+        run: |
+          cd out
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publicar ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
