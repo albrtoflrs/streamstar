@@ -1,2 +1,84 @@
-# streamstar
-StreamStar: califica, reseña y revive streams de Kick, Twitch y YouTube
+# StreamStar
+
+**Califica. Reseña. Revive.** Una web para calificar, reseñar y revivir streams, momentos y clips de creadores de Twitch, YouTube y Kick, al estilo de Letterboxd e IMDb.
+
+Esta es la base de la web: el diseño de la marca, las páginas principales con datos de demostración (creadores ficticios), el esquema de la base de datos y el inicio de sesión listo para conectar.
+
+## Tecnología
+
+| Pieza | Qué es |
+| --- | --- |
+| [Next.js 16](https://nextjs.org) | La web (React, App Router, Cache Components) |
+| [Supabase](https://supabase.com) | Base de datos Postgres, inicio de sesión y votos en tiempo real |
+| [Vercel](https://vercel.com) | Publica la web cada vez que se sube un cambio a GitHub |
+| Tailwind CSS 4 | Utilidades de diseño conectadas a los tokens de la marca |
+
+## Estructura
+
+```
+src/
+  app/                 Páginas
+    page.tsx             Inicio: en directo, lo mejor de la semana, momentos
+    en-directo/          Todos los directos con su termómetro
+    rankings/            Top streams y top creadores
+    creador/[slug]/      Perfil de creador
+    stream/[id]/         Página de stream: reproductor, nota, termómetro, reseñas
+    entrar/              Inicio de sesión (Google/YouTube, Twitch, email)
+    auth/                Vuelta del login y cierre de sesión
+  components/          Tarjetas, estrellas, nota, termómetro, reproductor, estados vacíos
+  lib/catalog.ts       Datos de demostración (se cambiará por consultas a Supabase)
+  lib/supabase/        Clientes de Supabase para servidor y navegador
+  proxy.ts             Renueva la sesión en cada petición
+  styles/              Componentes del sistema de diseño
+public/brand/          Logos de StreamStar
+supabase/migrations/   Esquema de la base de datos con seguridad por filas (RLS)
+```
+
+## Publicar en Vercel (desde el móvil)
+
+1. Entra en [vercel.com](https://vercel.com) con tu cuenta de GitHub.
+2. **Add New → Project** y elige el repositorio `streamstar`.
+3. Framework: Next.js (lo detecta solo). No cambies nada más y pulsa **Deploy**.
+4. Sin variables de entorno la web funciona en modo demostración; el botón Entrar queda desactivado.
+
+## Conectar Supabase
+
+1. Crea un proyecto en [supabase.com](https://supabase.com/dashboard).
+2. En **SQL Editor**, pega el contenido de `supabase/migrations/0001_init.sql` y ejecútalo.
+3. En **Project Settings → API**, copia la URL y la clave publicable.
+4. En Vercel, **Settings → Environment Variables**, crea las dos variables de `.env.example` y vuelve a desplegar.
+5. En Supabase, **Authentication → URL Configuration**:
+   - Site URL: la dirección de tu web en Vercel.
+   - Redirect URLs: `https://TU-DOMINIO/auth/callback`.
+6. En **Authentication → Providers**, activa:
+   - **Email** (enlace mágico).
+   - **Google**: credenciales OAuth de Google Cloud. Sirve también para cuentas de YouTube.
+   - **Twitch**: crea una app en [dev.twitch.tv/console](https://dev.twitch.tv/console) con la URL de retorno que muestra Supabase.
+   - **Kick**: Supabase admite proveedores OAuth personalizados ([guía](https://supabase.com/docs/guides/auth/custom-oauth-providers)). Se añadirá como `custom:kick` en un paso siguiente.
+
+## Desarrollo en un ordenador (opcional)
+
+```bash
+npm install
+cp .env.example .env.local   # y rellena los valores
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # versión de producción
+npm run lint
+```
+
+## Seguridad
+
+- Cabeceras en `next.config.ts`: CSP, HSTS (sin `preload`), `nosniff`, `Referrer-Policy`, `Permissions-Policy` y bloqueo de iframes ajenos (`frame-ancestors 'none'`).
+- La CSP solo permite insertar los reproductores oficiales de Twitch, YouTube (sin cookies) y Kick.
+- `script-src` incluye `'unsafe-inline'`: Next.js mete en las páginas estáticas scripts pequeños con los datos de cada página. Quitarlo exige nonces y renderizar cada página en el servidor. Se revisará antes del lanzamiento.
+- El reproductor no carga nada de la plataforma hasta que el usuario pulsa Reproducir.
+- Todas las tablas tienen Row Level Security. El catálogo es de lectura pública; cada usuario solo escribe sus notas, reseñas, votos y seguimientos. La base de datos impone las reglas clave: nota oficial solo al terminar el stream y un voto del termómetro cada 5 minutos.
+- La clave secreta de Supabase nunca va al navegador.
+
+## Pendiente
+
+- Cambiar los datos de demostración por consultas a Supabase.
+- Importar canales, directos, VODs y clips desde las APIs de Twitch, YouTube y Kick.
+- Guardar votos, reseñas y comentarios; termómetro en tiempo real.
+- Textos legales (privacidad, cookies, términos) y banner de consentimiento, revisados por un abogado.
+- Dominio definitivo.

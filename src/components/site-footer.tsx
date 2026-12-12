@@ -1,0 +1,20 @@
+export function SiteFooter() {
+  return (
+    <footer style={{ borderTop: "1px solid var(--line)", marginTop: "auto" }}>
+      <div
+        className="ss-container"
+        style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-4)", justifyContent: "space-between", paddingBlock: "var(--space-6)" }}
+      >
+        <div style={{ display: "grid", gap: 4 }}>
+          <strong style={{ font: "800 18px/24px var(--font-display)" }}>Califica. Reseña. Revive.</strong>
+          <span className="ss-muted" style={{ fontSize: 14 }}>
+            StreamStar no está afiliado a Twitch, YouTube ni Kick. Los videos se reproducen con sus reproductores oficiales.
+          </span>
+        </div>
+        <p className="ss-muted" style={{ margin: 0, fontSize: 14, alignSelf: "end" }}>
+          Versión de demostración con creadores ficticios.
+        </p>
+      </div>
+    </footer>
+  );
+}
