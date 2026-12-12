@@ -38,6 +38,8 @@ jobs:
           # están protegidas con RLS. La clave secreta nunca va aquí.
           NEXT_PUBLIC_SUPABASE_URL: https://ssbdwmrqeqjcpxphuilv.supabase.co
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_jKKO9aq1S1yRz4uUe2d3AA_HWSQUAmS
+          # Añade google,twitch aquí cuando estén activados en Supabase.
+          NEXT_PUBLIC_AUTH_PROVIDERS: ""
       - name: Subir a la rama gh-pages
         run: |
           cd out

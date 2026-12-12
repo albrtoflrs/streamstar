@@ -13,6 +13,10 @@ const providers: Array<{ id: Provider; label: string; dot: string }> = [
   { id: "twitch", label: "Continuar con Twitch", dot: "var(--twitch)" },
 ];
 
+// Proveedores activados en Supabase (Authentication → Sign In / Providers), separados por comas.
+// Los que no estén aquí se muestran como "(pronto)" para no mandar a nadie a una página de error.
+const activeProviders = new Set((process.env.NEXT_PUBLIC_AUTH_PROVIDERS ?? "").split(",").map((s) => s.trim()).filter(Boolean));
+
 export function LoginForm({ enabled }: { enabled: boolean }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const router = useRouter();
@@ -22,6 +26,18 @@ export function LoginForm({ enabled }: { enabled: boolean }) {
   useEffect(() => {
     if (user) router.replace("/");
   }, [user, router]);
+
+  // Si Supabase devuelve un error en la URL (enlace caducado, ya usado...), lo explicamos.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search + "&" + window.location.hash.slice(1));
+    if (!params.get("error") && !params.get("error_code")) return;
+    const code = params.get("error_code") ?? "";
+    const message = code === "otp_expired"
+      ? "El enlace caducó o ya se usó. Pide uno nuevo."
+      : "No se pudo completar el inicio de sesión. Pide un enlace nuevo.";
+    window.history.replaceState(null, "", window.location.pathname);
+    queueMicrotask(() => setStatus({ kind: "error", message }));
+  }, []);
 
   // Vuelta a esta misma página: funciona igual en Vercel y en GitHub Pages (con su prefijo).
   const callback = () => `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/entrar/`;
@@ -48,12 +64,16 @@ export function LoginForm({ enabled }: { enabled: boolean }) {
 
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
-      {providers.map((p) => (
-        <button key={p.id} type="button" className="ss-btn ss-btn--secondary" disabled={!enabled} onClick={() => signInWith(p.id)}>
-          <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 999, background: p.dot }} />
-          {p.label}
-        </button>
-      ))}
+      {providers.map((p) => {
+        const active = activeProviders.has(p.id);
+        return (
+          <button key={p.id} type="button" className="ss-btn ss-btn--secondary" disabled={!enabled || !active} onClick={() => signInWith(p.id)}>
+            <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 999, background: p.dot }} />
+            {p.label}
+            {!active && " (pronto)"}
+          </button>
+        );
+      })}
       <button type="button" className="ss-btn ss-btn--secondary" disabled title="Kick todavía no está disponible como inicio de sesión">
         <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 999, background: "var(--kick)" }} />
         Continuar con Kick (pronto)
