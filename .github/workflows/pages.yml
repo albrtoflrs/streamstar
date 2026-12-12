@@ -5,7 +5,8 @@ name: Publicar en GitHub Pages
 
 on:
   push:
-    branches: [main]
+    # base-nextjs: vista previa mientras el PR 1 no esté fusionado.
+    branches: [main, base-nextjs]
   workflow_dispatch:
   # Recompila cada 6 horas para que rankings y catálogo reflejen las notas nuevas.
   schedule:
