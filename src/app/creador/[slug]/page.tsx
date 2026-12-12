@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StreamCard } from "@/components/cards";
+import { FollowCreatorButton } from "@/components/follow-button";
 import { Avatar, EmptyState, PlatformBadge, Stars } from "@/components/ui";
 import { getCreator, getCreators, getStreamsByCreator, getTopCreators } from "@/lib/catalog";
 import { formatCount, formatRating } from "@/lib/format";
@@ -41,6 +42,9 @@ export default async function CreatorPage({ params }: PageProps<"/creador/[slug]
           </div>
         </div>
         <p style={{ gridColumn: "1 / -1", margin: 0, maxWidth: "60ch" }}>{creator.bio}</p>
+        <div style={{ gridColumn: "1 / -1" }}>
+          <FollowCreatorButton creatorUuid={creator.uuid} />
+        </div>
         <dl
           style={{
             gridColumn: "1 / -1",

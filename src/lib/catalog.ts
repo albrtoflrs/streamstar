@@ -20,6 +20,8 @@ export type Channel = {
 };
 
 export type Creator = {
+  /** UUID en la base de datos; vacío en la demostración. */
+  uuid?: string;
   slug: string;
   name: string;
   initials: string;

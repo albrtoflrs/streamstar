@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MomentChip, PosterCard, StreamCard } from "@/components/cards";
+import { FollowingFeed } from "@/components/following-feed";
 import { EmptyState } from "@/components/ui";
 import { getLiveStreams, getRecentStreams, getTopMoments, getTopStreams } from "@/lib/catalog";
 
@@ -31,6 +32,8 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <FollowingFeed />
+
       <section className="ss-container ss-section" aria-labelledby="en-directo">
         <div className="ss-section__head">
           <h2 id="en-directo" className="ss-section__title">
@@ -47,7 +50,7 @@ export default async function HomePage() {
             ))}
           </div>
         ) : (
-          <EmptyState scene="dormida" title="Nadie está en directo ahora" text="Sigue a tus creadores y te avisamos cuando empiecen." />
+          <EmptyState scene="dormida" title="Nadie está en directo ahora" text="Sigue a tus creadores para tener sus streams a mano en el inicio." />
         )}
       </section>
 

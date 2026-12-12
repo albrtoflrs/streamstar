@@ -30,6 +30,7 @@ export async function loadCatalogFromSupabase(): Promise<Catalog> {
   const creators: Creator[] = creatorRows.map((c) => {
     const channels = channelRows.filter((ch) => ch.creator_id === c.id);
     return {
+      uuid: c.id,
       slug: c.slug,
       name: c.name,
       initials: initialsOf(c.name),
