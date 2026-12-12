@@ -4,7 +4,8 @@
 -- Todas las tablas tienen Row Level Security: el público lee el catálogo y
 -- cada usuario solo escribe lo suyo.
 
-create extension if not exists citext;
+create schema if not exists extensions;
+create extension if not exists citext with schema extensions;
 
 -- ---------------------------------------------------------------------------
 -- Tipos
@@ -18,7 +19,7 @@ create type public.report_status as enum ('pending', 'dismissed', 'actioned');
 -- ---------------------------------------------------------------------------
 create table public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
-  username citext unique not null check (username ~ '^[a-z0-9_]{3,24}$'),
+  username extensions.citext unique not null check (username ~ '^[a-z0-9_]{3,24}$'),
   display_name text not null check (char_length(display_name) between 1 and 40),
   avatar_url text,
   bio text check (char_length(bio) <= 280),
@@ -58,7 +59,7 @@ create trigger on_auth_user_created
 -- ---------------------------------------------------------------------------
 create table public.creators (
   id uuid primary key default gen_random_uuid(),
-  slug citext unique not null check (slug ~ '^[a-z0-9-]{2,40}$'),
+  slug extensions.citext unique not null check (slug ~ '^[a-z0-9-]{2,40}$'),
   name text not null,
   bio text,
   language text not null default 'es',
