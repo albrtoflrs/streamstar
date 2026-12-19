@@ -1,0 +1,36 @@
+2:"$Sreact.fragment"
+3:"/streamstar/_next/static/chunks/12zzghlqdi8c5.js"
+4:"/streamstar/_next/static/chunks/2lms7sz6c0owu.js"
+5:"/streamstar/_next/static/chunks/0n-udvwtfy9l4.js"
+6:I[39756,["$3","$4","$5"],"default"]
+7:I[37457,["$3","$4","$5"],"default"]
+e:"/streamstar/_next/static/chunks/0by37z_g6bwig.js"
+f:"/streamstar/_next/static/chunks/2ctg15vy9xe_w.js"
+10:I[5294,["$3","$4","$5","$e","$f"],"Player"]
+11:I[22016,["$3","$4","$5","$e","$f"],""]
+12:I[69693,["$3","$4","$5","$e","$f"],"LiveScore"]
+13:I[69693,["$3","$4","$5","$e","$f"],"LiveThermometer"]
+14:I[5600,["$3","$4","$5","$e","$f"],"MomentsSection"]
+15:I[69693,["$3","$4","$5","$e","$f"],"Reviews"]
+16:I[97367,["$3","$4","$5"],"OutletBoundary"]
+17:"$Sreact.suspense"
+1a:"ViewportBoundary"
+1b:I[97367,["$3","$4","$5"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[97367,["$3","$4","$5"],"$1c"]
+1e:I[27201,["$3","$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"ss-container","style":{"display":"grid","gap":"var(--space-6)","paddingBlock":"var(--space-5) var(--space-7)"},"children":[["$","div",null,{"className":"grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]","children":[["$","div",null,{"style":{"display":"grid","gap":"var(--space-4)","alignContent":"start"},"children":[["$","$L10",null,{"platform":"twitch","live":false,"title":"Noche de terror: tres juegos indie sin luces"}],["$","div",null,{"style":{"display":"flex","gap":"var(--space-2)","flexWrap":"wrap","alignItems":"center"},"children":[null,["$","span",null,{"className":"ss-platform ss-platform--twitch","children":"Twitch"}],["$","span",null,{"className":"ss-muted","style":{"fontSize":14},"children":"Terror · 11 dic 2026 · 5 h 12 min"}]]}],["$","h1",null,{"className":"ss-h1","style":{"fontSize":30,"lineHeight":"36px","overflowWrap":"anywhere"},"children":"Noche de terror: tres juegos indie sin luces"}],["$","$L11",null,{"href":"/creador/lunaplays","style":{"fontWeight":700,"textDecoration":"none"},"children":"LunaPlays"}],"$undefined"]}],["$","aside",null,{"className":"ss-card","style":{"padding":"var(--space-5)","display":"grid","gap":"var(--space-5)","alignContent":"start","alignSelf":"start"},"children":[["$","$L12",null,{"streamUuid":"ab7b78b9-7da4-40a8-953a-adbee7e531f7","initial":{"rating":0,"votes":0,"histogram":[0,0,0,0,0,0,0,0,0,0]},"minVotes":5}],["$","$L13",null,{"streamUuid":"ab7b78b9-7da4-40a8-953a-adbee7e531f7","startedAt":"2026-12-11T23:00:00+00:00","initial":[],"live":false}]]}]]}],["$","section",null,{"className":"ss-section","style":{"paddingBlock":0},"aria-labelledby":"momentos","children":[["$","h2",null,{"id":"momentos","className":"ss-section__title","children":"Momentos"}],["$","$L14",null,{"streamUuid":"ab7b78b9-7da4-40a8-953a-adbee7e531f7","initial":[{"id":"3b49f439-5b36-42f8-9c1b-dd037b2fd415","uuid":"3b49f439-5b36-42f8-9c1b-dd037b2fd415","title":"El susto del armario","start":4920,"end":4985,"rating":0},{"id":"d4ad4f3b-f9cc-4749-aac6-35463b3eefa6","uuid":"d4ad4f3b-f9cc-4749-aac6-35463b3eefa6","title":"El chat resuelve el acertijo","start":9310,"end":9440,"rating":0}],"canSeek":false}]]}],["$","section",null,{"className":"ss-section","style":{"paddingBlock":0},"aria-labelledby":"resenas","children":[["$","h2",null,{"id":"resenas","className":"ss-section__title","children":"Reseñas"}],["$","$L15",null,{"streamUuid":"ab7b78b9-7da4-40a8-953a-adbee7e531f7","initial":[]}]]}]]}],[["$","script","script-0",{"src":"/streamstar/_next/static/chunks/0by37z_g6bwig.js","async":true}],["$","script","script-1",{"src":"/streamstar/_next/static/chunks/2ctg15vy9xe_w.js","async":true}]],["$","$L16",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@18"}]}]]}],"p":"$@19","v":null,"s":"$a"}}]]
+b:[["children",{"s":{"n":"id","t":"d","k":"luna-noche-de-terror","s":[]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@c","v":"$9","s":"$a"},"c":"$Qd"}]]
+1:[["children",{"s":"stream","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0a0a0a","media":"(prefers-color-scheme: dark)"}],["$","meta","3",{"name":"theme-color","content":"#f6efe6","media":"(prefers-color-scheme: light)"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Noche de terror: tres juegos indie sin luces · LunaPlays · StreamStar"}],["$","meta","1",{"name":"description","content":"Califica y reseña “Noche de terror: tres juegos indie sin luces” de LunaPlays."}],["$","meta","2",{"name":"application-name","content":"StreamStar"}],["$","link","3",{"rel":"canonical","href":"https://albrtoflrs.github.io/streamstar/stream/luna-noche-de-terror/"}],["$","meta","4",{"property":"og:title","content":"Noche de terror: tres juegos indie sin luces · LunaPlays"}],["$","meta","5",{"property":"og:description","content":"Califica y reseña “Noche de terror: tres juegos indie sin luces” de LunaPlays."}],["$","meta","6",{"property":"og:image","content":"https://albrtoflrs.github.io/streamstar/og.png"}],["$","meta","7",{"property":"og:image:width","content":"1200"}],["$","meta","8",{"property":"og:image:height","content":"630"}],["$","meta","9",{"property":"og:image:alt","content":"StreamStar · Califica. Reseña. Revive."}],["$","meta","10",{"property":"og:type","content":"video.other"}],["$","meta","11",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","12",{"name":"twitter:title","content":"Noche de terror: tres juegos indie sin luces · LunaPlays"}],["$","meta","13",{"name":"twitter:description","content":"Califica y reseña “Noche de terror: tres juegos indie sin luces” de LunaPlays."}],["$","meta","14",{"name":"twitter:image","content":"https://albrtoflrs.github.io/streamstar/og.png"}],["$","link","15",{"rel":"icon","href":"/streamstar/icon.svg?icon.04c716mb2eyw3.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1e","16",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$a"}},"u":"$@20","b":"pvNzrmN9tGirD4nhkvvRt"}
+18:null
+20:true
+a:300
+a:C
+c:"$undefined"
+8:"$undefined"
+1f:"$undefined"
+19:"$undefined"

@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+Disallow: /perfil/
+Disallow: /anadir/
+Disallow: /moderacion/
+Disallow: /entrar/
+
+Sitemap: https://albrtoflrs.github.io/streamstar/sitemap.xml
