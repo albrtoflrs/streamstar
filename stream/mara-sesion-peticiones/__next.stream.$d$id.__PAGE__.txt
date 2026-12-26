@@ -1,0 +1,36 @@
+2:"$Sreact.fragment"
+3:"/streamstar/_next/static/chunks/12zzghlqdi8c5.js"
+4:"/streamstar/_next/static/chunks/2lms7sz6c0owu.js"
+5:"/streamstar/_next/static/chunks/0n-udvwtfy9l4.js"
+6:I[39756,["$3","$4","$5"],"default"]
+7:I[37457,["$3","$4","$5"],"default"]
+e:"/streamstar/_next/static/chunks/0by37z_g6bwig.js"
+f:"/streamstar/_next/static/chunks/2ctg15vy9xe_w.js"
+10:I[5294,["$3","$4","$5","$e","$f"],"Player"]
+11:I[22016,["$3","$4","$5","$e","$f"],""]
+12:I[69693,["$3","$4","$5","$e","$f"],"LiveScore"]
+13:I[69693,["$3","$4","$5","$e","$f"],"LiveThermometer"]
+14:I[5600,["$3","$4","$5","$e","$f"],"MomentsSection"]
+15:I[69693,["$3","$4","$5","$e","$f"],"Reviews"]
+16:I[97367,["$3","$4","$5"],"OutletBoundary"]
+17:"$Sreact.suspense"
+1a:"ViewportBoundary"
+1b:I[97367,["$3","$4","$5"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[97367,["$3","$4","$5"],"$1c"]
+1e:I[27201,["$3","$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"ss-container","style":{"display":"grid","gap":"var(--space-6)","paddingBlock":"var(--space-5) var(--space-7)"},"children":[["$","div",null,{"className":"grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]","children":[["$","div",null,{"style":{"display":"grid","gap":"var(--space-4)","alignContent":"start"},"children":[["$","$L10",null,{"platform":"youtube","live":false,"title":"Sesión a petición del chat: de boleros a synthwave"}],["$","div",null,{"style":{"display":"flex","gap":"var(--space-2)","flexWrap":"wrap","alignItems":"center"},"children":[null,["$","span",null,{"className":"ss-platform ss-platform--youtube","children":"YouTube"}],["$","span",null,{"className":"ss-muted","style":{"fontSize":14},"children":"Música · 8 dic 2026 · 2 h 25 min"}]]}],["$","h1",null,{"className":"ss-h1","style":{"fontSize":30,"lineHeight":"36px","overflowWrap":"anywhere"},"children":"Sesión a petición del chat: de boleros a synthwave"}],["$","$L11",null,{"href":"/creador/marasound","style":{"fontWeight":700,"textDecoration":"none"},"children":"MaraSound"}],"$undefined"]}],["$","aside",null,{"className":"ss-card","style":{"padding":"var(--space-5)","display":"grid","gap":"var(--space-5)","alignContent":"start","alignSelf":"start"},"children":[["$","$L12",null,{"streamUuid":"dd24aba6-9edf-4c90-9cc2-b3be42e6cdca","initial":{"rating":0,"votes":0,"histogram":[0,0,0,0,0,0,0,0,0,0]},"minVotes":5}],["$","$L13",null,{"streamUuid":"dd24aba6-9edf-4c90-9cc2-b3be42e6cdca","startedAt":"2026-12-08T22:00:00+00:00","initial":[],"live":false}]]}]]}],["$","section",null,{"className":"ss-section","style":{"paddingBlock":0},"aria-labelledby":"momentos","children":[["$","h2",null,{"id":"momentos","className":"ss-section__title","children":"Momentos"}],["$","$L14",null,{"streamUuid":"dd24aba6-9edf-4c90-9cc2-b3be42e6cdca","initial":[{"id":"9a13816d-280c-4c01-bc20-78c9e05b9eea","uuid":"9a13816d-280c-4c01-bc20-78c9e05b9eea","title":"Bolero en clave synthwave","start":3120,"end":3300,"rating":0}],"canSeek":false}]]}],["$","section",null,{"className":"ss-section","style":{"paddingBlock":0},"aria-labelledby":"resenas","children":[["$","h2",null,{"id":"resenas","className":"ss-section__title","children":"Reseñas"}],["$","$L15",null,{"streamUuid":"dd24aba6-9edf-4c90-9cc2-b3be42e6cdca","initial":[]}]]}]]}],[["$","script","script-0",{"src":"/streamstar/_next/static/chunks/0by37z_g6bwig.js","async":true}],["$","script","script-1",{"src":"/streamstar/_next/static/chunks/2ctg15vy9xe_w.js","async":true}]],["$","$L16",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@18"}]}]]}],"p":"$@19","v":null,"s":"$a"}}]]
+b:[["children",{"s":{"n":"id","t":"d","k":"mara-sesion-peticiones","s":[]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@c","v":"$9","s":"$a"},"c":"$Qd"}]]
+1:[["children",{"s":"stream","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0a0a0a","media":"(prefers-color-scheme: dark)"}],["$","meta","3",{"name":"theme-color","content":"#f6efe6","media":"(prefers-color-scheme: light)"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Sesión a petición del chat: de boleros a synthwave · MaraSound · StreamStar"}],["$","meta","1",{"name":"description","content":"Califica y reseña “Sesión a petición del chat: de boleros a synthwave” de MaraSound."}],["$","meta","2",{"name":"application-name","content":"StreamStar"}],["$","link","3",{"rel":"canonical","href":"https://albrtoflrs.github.io/streamstar/stream/mara-sesion-peticiones/"}],["$","meta","4",{"property":"og:title","content":"Sesión a petición del chat: de boleros a synthwave · MaraSound"}],["$","meta","5",{"property":"og:description","content":"Califica y reseña “Sesión a petición del chat: de boleros a synthwave” de MaraSound."}],["$","meta","6",{"property":"og:image","content":"https://albrtoflrs.github.io/streamstar/og.png"}],["$","meta","7",{"property":"og:image:width","content":"1200"}],["$","meta","8",{"property":"og:image:height","content":"630"}],["$","meta","9",{"property":"og:image:alt","content":"StreamStar · Califica. Reseña. Revive."}],["$","meta","10",{"property":"og:type","content":"video.other"}],["$","meta","11",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","12",{"name":"twitter:title","content":"Sesión a petición del chat: de boleros a synthwave · MaraSound"}],["$","meta","13",{"name":"twitter:description","content":"Califica y reseña “Sesión a petición del chat: de boleros a synthwave” de MaraSound."}],["$","meta","14",{"name":"twitter:image","content":"https://albrtoflrs.github.io/streamstar/og.png"}],["$","link","15",{"rel":"icon","href":"/streamstar/icon.svg?icon.04c716mb2eyw3.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1e","16",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$a"}},"u":"$@20","b":"7nrL9-C4gc60dvdKJ_8aT"}
+18:null
+20:true
+a:300
+a:C
+c:"$undefined"
+8:"$undefined"
+1f:"$undefined"
+19:"$undefined"
